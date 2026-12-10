@@ -3,6 +3,8 @@ read -r -p "Vuoi cancellare la cartella metadata/? [s/N] " risposta
 case "$risposta" in
     [sSyY]|[sS][iI]|[yY][eE][sS])
         rm -rf metadata/
+        rm -rf download/
+        rm -rf view/
         echo "Cartella metadata/ cancellata."
         ;;
     *)
