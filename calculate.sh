@@ -12,11 +12,11 @@ python3 9_calculate_DSi2.3.py
 #python3 10_calculate_NSi2.py
 #python3 11_calculate_NSi2.1.py
 #python3 12_calculate_NSi2.2.py
-python3 13_calculate_DSi4.py
-python3 14_calculate_DSi4.1.py
-python3 15_calculate_DSi4.2.py
-python3 16_calculate_DSi4.3.py
-python3 17_calculate_DSi4.4.py
+python3 13_calculate_NSi4.py
+python3 14_calculate_NSi4.1.py
+python3 15_calculate_NSi4.2.py
+python3 16_calculate_NSi4.3.py
+python3 17_calculate_NSi4.4.py
 #python3 20_calculate_NSi2.py
 #python3 21_calculate_NSi2.1.py
 #python3 22_calculate_NSi2.2.py
