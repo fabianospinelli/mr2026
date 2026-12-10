@@ -26,11 +26,76 @@ Today these values are computed by the European Commission directly from the met
 ## Requirements
 
 - Python 3.8 or later
-- Python packages: `requests` and `lxml` (`pip install requests lxml`)
+- Python packages: `requests` and `lxml` (see [Installation](#installation))
 - A Bash shell to run `calculate.sh` (Linux, macOS, WSL or Git Bash on Windows)
 - Network access to the CSW catalogue and to the view/download service URLs
 
 The analysis scripts (`1_...` to `17_...`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
+
+### Third-party libraries
+
+Only two scripts need packages that are not part of the standard library:
+
+| Package | Used by | Purpose |
+|---------|---------|---------|
+| [`requests`](https://pypi.org/project/requests/) | `0_download_csw_iso19139.py`, `10_accessibility.py` | HTTP calls to the CSW catalogue and to the view/download services |
+| [`lxml`](https://pypi.org/project/lxml/) | `10_accessibility.py` | Fast XML parsing of the metadata records (XPath on `gmd:URL`) |
+
+### Installation
+
+Check that Python and pip are available:
+
+```bash
+python3 --version
+python3 -m pip --version
+```
+
+**Option 1 – virtual environment (recommended).** The packages are installed only for this project and do not affect the system Python.
+
+Linux / macOS / WSL:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install requests lxml
+```
+
+Windows (PowerShell):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+py -m pip install --upgrade pip
+py -m pip install requests lxml
+```
+
+Activate the environment again (`source .venv/bin/activate`) every time you open a new terminal, before running `calculate.sh`.
+
+**Option 2 – current user, without a virtual environment:**
+
+```bash
+python3 -m pip install --user requests lxml
+```
+
+**Option 3 – system packages (Debian / Ubuntu).** Recent distributions block `pip install` outside a virtual environment ("externally-managed-environment" error). In that case use Option 1 or the distribution packages:
+
+```bash
+sudo apt update
+sudo apt install python3-requests python3-lxml
+```
+
+If `pip install lxml` fails because no pre-built wheel exists for your platform, install the build dependencies first (`sudo apt install libxml2-dev libxslt1-dev python3-dev` on Debian/Ubuntu) and try again.
+
+To make an installation reproducible on another machine, pin the versions you tested, for example `python3 -m pip freeze > requirements.txt`, then `python3 -m pip install -r requirements.txt` on the other machine.
+
+### Verify the installation
+
+```bash
+python3 -c "import requests, lxml; print('requests', requests.__version__); print('lxml', lxml.__version__)"
+```
+
+If the command prints the two versions without errors, the pipeline is ready to run.
 
 ## Usage
 
