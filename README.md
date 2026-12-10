@@ -30,7 +30,7 @@ Today these values are computed by the European Commission directly from the met
 - A Bash shell to run `calculate.sh` (Linux, macOS, WSL or Git Bash on Windows)
 - Network access to the CSW catalogue and to the view/download service URLs
 
-The analysis scripts (`1_...` to `17_...`), `display_results.py` and `xlsx_summary.py` use only the Python standard library.
+The analysis scripts (`1_...` to `17_...`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
 
 ## Usage
 
@@ -56,8 +56,10 @@ All scripts must be run from the repository root, because they use relative path
 | `1_...` to `17_...` | One script per indicator |
 | `10_accessibility.py` | Link checker for the NSi2.x accessibility indicators |
 | `display_results.py` | Prints the indicators stored in `summary.xlsx` |
+| `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `IT.xlsx`) |
 | `xlsx_summary.py` | Helper module that writes single cells of `summary.xlsx` |
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
+| `<COUNTRY>.xlsx` | Copy of `summary.xlsx` with the results of one country (e.g. `IT.xlsx`), created at the end of the run |
 | `summary.csv` | Aggregated output of the accessibility check |
 | `removed/` | Older NSi2 scripts, no longer used (they are also commented out in `calculate.sh`) |
 
@@ -80,7 +82,8 @@ calculate.sh
  ├─ 6 … 9   DSi2, DSi2.1 – 2.3   data set conformity %          (B18 – B21)
  ├─ 13 … 17 NSi4, NSi4.1 – 4.4   network service conformity %   (B29 – B33)
  ├─ 10_accessibility.py          NSi2, NSi2.1, NSi2.2 %         (B24 – B26)
- └─ display_results.py           terminal dashboard
+ ├─ display_results.py           terminal dashboard
+ └─ save_summary.py              summary.xlsx ──► <COUNTRY>.xlsx
 ```
 
 Steps 1 to 17 do not access the network. They only read the XML files in `metadata/`, so they can be re-run at any time, for example after editing the logic, without harvesting again.
@@ -91,7 +94,7 @@ Steps 1 to 17 do not access the network. They only read the XML files in `metada
 
 ### `calculate.sh`
 
-A plain sequence of `python3` calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` has to run last. The NSi2 lines that point to the old scripts in `removed/` are commented out, because `10_accessibility.py` now computes those indicators.
+A plain sequence of `python3` calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` and `save_summary.py` have to run last, after every indicator has been written. The NSi2 lines that point to the old scripts in `removed/` are commented out, because `10_accessibility.py` now computes those indicators.
 
 ### `0_download_csw_iso19139.py` – metadata harvesting
 
@@ -221,6 +224,16 @@ This script reads `summary.xlsx` (first sheet) using only the standard library a
 - every percentage indicator, grouped by the section titles found in column A, each with a text progress bar.
 
 It stops at the `-----` separator row, so the "Additional information" block of the workbook is not shown. `MDi1.1` and `MDi1.2` (metadata conformity) are hidden, because this pipeline does not compute them yet. You can pass a different workbook as the first argument.
+
+### `save_summary.py` – country copy of the results
+
+The last step of the pipeline. It reads the country chosen in step 0 from `metadata/download_state.json` and copies `summary.xlsx` to `<COUNTRY>.xlsx`, for example `IT.xlsx` for Italy or `BE-GEO.xlsx`. The code is the first column of `countries_config.csv`.
+
+- The worksheet inside the copy is renamed with the same code, so `IT.xlsx` contains a sheet called `IT`. Characters that Excel does not allow in sheet names are replaced with `_`, and the name is cut to 31 characters.
+- `summary.xlsx` is **copied, not renamed**, and is never modified. It is the template every script writes into, so it has to stay in place for the next run.
+- An existing `<COUNTRY>.xlsx` is overwritten with the new results.
+- No copy is made when the metadata download is not complete, because the indicators would refer to part of the records only. A warning is printed instead.
+- If the country file is open in Excel, the copy fails with a warning.
 
 ### `xlsx_summary.py` – workbook helper
 
