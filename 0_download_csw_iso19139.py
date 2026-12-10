@@ -85,6 +85,11 @@ PART_FOLDER_PATTERN = re.compile(r"part_\d{4}")
 STATE_FILE_NAME = "download_state.json"
 JOURNAL_FILE_NAME = "download_journal.jsonl"
 
+# Output folders of 10_accessibility.py. They hold the link-check
+# results of the previous download, so they are deleted together
+# with it (the name is matched case-insensitively: view, View, ...).
+ACCESSIBILITY_DIRS = ("view", "download")
+
 
 # ============================================================
 # HTTP SESSION
@@ -614,10 +619,30 @@ def list_part_folders():
     )
 
 
+def clear_accessibility_results():
+    """
+    Delete the view/ and download/ folders written by
+    10_accessibility.py, if they exist. They are looked for next to
+    OUTPUT_DIR, and the name is compared case-insensitively.
+    """
+
+    base = OUTPUT_DIR.resolve().parent
+
+    for entry in base.iterdir():
+
+        if entry.is_dir() and entry.name.lower() in ACCESSIBILITY_DIRS:
+
+            shutil.rmtree(entry)
+
+            print(f"Folder {entry.name}/ deleted.")
+
+
 def clear_previous_download():
     """
     Delete the part_XXXX folders and the progress files of a
-    previous download. Nothing else in OUTPUT_DIR is touched.
+    previous download, and the view/ and download/ folders with the
+    link-check results based on it. Nothing else in OUTPUT_DIR is
+    touched.
     """
 
     for folder in list_part_folders():
@@ -629,6 +654,8 @@ def clear_previous_download():
 
         if path.exists():
             path.unlink()
+
+    clear_accessibility_results()
 
 
 def ask(question):
