@@ -1,5 +1,14 @@
 clear
-rm -rf metadata/
+read -r -p "Vuoi cancellare la cartella metadata/? [s/N] " risposta
+case "$risposta" in
+    [sSyY]|[sS][iI]|[yY][eE][sS])
+        rm -rf metadata/
+        echo "Cartella metadata/ cancellata."
+        ;;
+    *)
+        echo "Cancellazione di metadata/ saltata."
+        ;;
+esac
 python3 0_download_csw_iso19139.py
 python3 1_calculate_DSi1.1.py
 python3 2_calculate_DSi1.2.py
