@@ -233,28 +233,28 @@ def write_extracted_csv(path, rows):
 RESULT_FIELDS = ['uuid', 'url', 'url_status', 'timestamp']
 
 
-def load_previous_results(results_csv):
-    """Read a (possibly partial) results CSV from an interrupted run.
+def load_previous_successes(results_csv):
+    """Read the successful rows of a (possibly partial) results CSV.
 
-    Returns (done_pairs, successful_uuids) where done_pairs is the set of
-    (uuid, url) already checked and successful_uuids the UUIDs that already
-    have a reachable URL. Malformed rows (e.g. a line truncated by a crash)
-    are ignored, so those URLs are simply checked again.
+    Only successes (url_status 1) are reused on resume. Failures are NOT
+    kept: an interruption is often caused by a network outage, and every URL
+    checked during the outage would otherwise stay marked as failed forever,
+    lowering the percentages compared with an uninterrupted run. Failed URLs
+    are therefore checked again. Malformed rows (e.g. a line truncated by a
+    crash) are ignored as well.
+
+    Returns the list of valid successful rows.
     """
-    done_pairs = set()
-    successful_uuids = set()
     if not os.path.isfile(results_csv):
-        return done_pairs, successful_uuids
+        return []
 
+    kept = []
     with open(results_csv, mode='r', newline='', encoding='utf-8') as infile:
         for row in csv.DictReader(infile):
-            uuid, url, status = row.get('uuid'), row.get('url'), row.get('url_status')
-            if not uuid or not url or status not in ('0', '1') or not row.get('timestamp'):
-                continue
-            done_pairs.add((uuid, url))
-            if status == '1':
-                successful_uuids.add(uuid)
-    return done_pairs, successful_uuids
+            if (row.get('uuid') and row.get('url') and row.get('timestamp')
+                    and row.get('url_status') == '1'):
+                kept.append({k: row[k] for k in RESULT_FIELDS})
+    return kept
 
 
 def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuses, resume=True):
@@ -271,33 +271,23 @@ def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuse
     """
     all_uuids = set()
 
-    done_pairs, successful_uuids = (
-        load_previous_results(results_csv) if resume else (set(), set())
-    )
-    resuming = bool(done_pairs)
-    if resuming:
-        print(f"Resuming: {len(done_pairs)} URL(s) already checked in {results_csv}, skipping them.")
+    kept = load_previous_successes(results_csv) if resume else []
+    done_pairs = {(r['uuid'], r['url']) for r in kept}
+    successful_uuids = {r['uuid'] for r in kept}
+    if kept:
+        print(f"Resuming: {len(kept)} successful URL(s) reused from {results_csv}; "
+              f"previously failed URLs will be checked again.")
 
-    # Rewrite the results file keeping only valid rows (drops a truncated last
-    # line), then continue in append mode. Fresh runs start with a new file.
-    if resuming:
-        with open(results_csv, mode='r', newline='', encoding='utf-8') as infile:
-            kept = [r for r in csv.DictReader(infile)
-                    if r.get('uuid') and r.get('url') and r.get('url_status') in ('0', '1')
-                    and r.get('timestamp')]
-        with open(results_csv, mode='w', newline='', encoding='utf-8') as outfile:
-            w = csv.DictWriter(outfile, fieldnames=RESULT_FIELDS)
-            w.writeheader()
-            w.writerows({k: r[k] for k in RESULT_FIELDS} for r in kept)
-
-    file_mode = 'a' if resuming else 'w'
-
-    with open(results_csv, mode=file_mode, newline='', encoding='utf-8') as outfile, \
-            open(failed_log, mode=file_mode, newline='', encoding='utf-8') as log_file:
+    # The results file is rewritten with only the reused successes, then new
+    # results are appended. The failed-requests log is always rewritten,
+    # since every failure is re-checked and logged again if it still fails.
+    with open(results_csv, mode='w', newline='', encoding='utf-8') as outfile, \
+            open(failed_log, mode='w', newline='', encoding='utf-8') as log_file:
 
         writer = csv.DictWriter(outfile, fieldnames=RESULT_FIELDS)
-        if not resuming:
-            writer.writeheader()
+        writer.writeheader()
+        writer.writerows(kept)
+        outfile.flush()
 
         total_urls = len(rows)
         for index, (uuid, url) in enumerate(rows, start=1):
