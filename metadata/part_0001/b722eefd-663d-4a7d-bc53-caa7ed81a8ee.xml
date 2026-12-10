@@ -1,0 +1,599 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:MD_Metadata xmlns:ns0="http://www.isotc211.org/2005/gmd" xmlns:ns2="http://www.isotc211.org/2005/gco" xmlns:ns3="http://www.w3.org/1999/xlink" xmlns:ns4="http://www.isotc211.org/2005/srv" xmlns:ns5="http://www.isotc211.org/2005/gmx" xmlns:ns6="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd https://inspire.ec.europa.eu/draft-schemas/inspire-md-schemas-temp/apiso-inspire/apiso-inspire.xsd">
+      <ns0:fileIdentifier>
+        <ns2:CharacterString>b722eefd-663d-4a7d-bc53-caa7ed81a8ee</ns2:CharacterString>
+      </ns0:fileIdentifier>
+      <ns0:language>
+        <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+      </ns0:language>
+      <ns0:hierarchyLevel>
+        <ns0:MD_ScopeCode codeListValue="service" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" />
+      </ns0:hierarchyLevel>
+      <ns0:hierarchyLevelName>
+        <ns2:CharacterString>Tjänst</ns2:CharacterString>
+      </ns0:hierarchyLevelName>
+      <ns0:contact ns3:type="simple">
+        <ns0:CI_ResponsibleParty>
+          <ns0:individualName>
+            <ns2:CharacterString>Kundservice</ns2:CharacterString>
+          </ns0:individualName>
+          <ns0:organisationName>
+            <ns2:CharacterString>Sveriges geologiska undersökning</ns2:CharacterString>
+          </ns0:organisationName>
+          <ns0:contactInfo ns3:type="simple">
+            <ns0:CI_Contact>
+              <ns0:phone ns3:type="simple">
+                <ns0:CI_Telephone>
+                  <ns0:voice>
+                    <ns2:CharacterString>+46(0)18-17 90 00</ns2:CharacterString>
+                  </ns0:voice>
+                </ns0:CI_Telephone>
+              </ns0:phone>
+              <ns0:address ns3:type="simple">
+                <ns0:CI_Address>
+                  <ns0:deliveryPoint>
+                    <ns2:CharacterString>Box 670</ns2:CharacterString>
+                  </ns0:deliveryPoint>
+                  <ns0:city>
+                    <ns2:CharacterString>Uppsala</ns2:CharacterString>
+                  </ns0:city>
+                  <ns0:postalCode>
+                    <ns2:CharacterString>751 28</ns2:CharacterString>
+                  </ns0:postalCode>
+                  <ns0:country>
+                    <ns2:CharacterString>Sverige</ns2:CharacterString>
+                  </ns0:country>
+                  <ns0:electronicMailAddress>
+                    <ns2:CharacterString>kundservice@sgu.se</ns2:CharacterString>
+                  </ns0:electronicMailAddress>
+                </ns0:CI_Address>
+              </ns0:address>
+              <ns0:onlineResource ns3:type="simple">
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>www.sgu.se</ns0:URL>
+                  </ns0:linkage>
+                </ns0:CI_OnlineResource>
+              </ns0:onlineResource>
+            </ns0:CI_Contact>
+          </ns0:contactInfo>
+          <ns0:role>
+            <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+          </ns0:role>
+        </ns0:CI_ResponsibleParty>
+      </ns0:contact>
+      <ns0:dateStamp>
+        <ns2:DateTime>2024-05-31T11:00:59.721Z</ns2:DateTime>
+      </ns0:dateStamp>
+      <ns0:metadataStandardName>
+        <ns2:CharacterString>SS-EN ISO 19115:2005-geodata.se</ns2:CharacterString>
+      </ns0:metadataStandardName>
+      <ns0:metadataStandardVersion>
+        <ns2:CharacterString>4.0</ns2:CharacterString>
+      </ns0:metadataStandardVersion>
+      <ns0:referenceSystemInfo ns3:type="simple">
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier ns3:type="simple">
+            <ns0:RS_Identifier>
+              <ns0:code ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:identificationInfo ns3:type="simple">
+        <ns4:SV_ServiceIdentification>
+          <ns0:citation ns3:type="simple">
+            <ns0:CI_Citation>
+              <ns0:title>
+                <ns2:CharacterString>SR.Havsbottenyttäcke 1:25 000 (visningstjänst)</ns2:CharacterString>
+              </ns0:title>
+              <ns0:alternateTitle>
+                <ns2:CharacterString>SR.SeaBedArea 1:25 000 (view service)</ns2:CharacterString>
+              </ns0:alternateTitle>
+              <ns0:date ns3:type="simple">
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2019-10-07</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:date ns3:type="simple">
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2019-10-01</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="creation" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:identifier ns3:type="simple">
+                <ns0:MD_Identifier>
+                  <ns0:code>
+                    <ns2:CharacterString>07c3e9b6-be8b-4988-902e-a174e289eca4</ns2:CharacterString>
+                  </ns0:code>
+                </ns0:MD_Identifier>
+              </ns0:identifier>
+              <ns0:series ns3:type="simple">
+                <ns0:CI_Series>
+                  <ns0:name>
+                    <ns2:CharacterString>101</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_Series>
+              </ns0:series>
+            </ns0:CI_Citation>
+          </ns0:citation>
+          <ns0:abstract>
+            <ns2:CharacterString>Datamängden SR.Havsbottenyttäcke 1:25 000 visas i denna OGC WMS-tjänst.</ns2:CharacterString>
+          </ns0:abstract>
+          <ns0:status>
+            <ns0:MD_ProgressCode codeListValue="onGoing" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" />
+          </ns0:status>
+          <ns0:pointOfContact ns3:type="simple">
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName>
+                <ns2:CharacterString>Kundservice</ns2:CharacterString>
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Sveriges geologiska undersökning</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo ns3:type="simple">
+                <ns0:CI_Contact>
+                  <ns0:phone ns3:type="simple">
+                    <ns0:CI_Telephone>
+                      <ns0:voice>
+                        <ns2:CharacterString>+46(0)18-17 90 00</ns2:CharacterString>
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address ns3:type="simple">
+                    <ns0:CI_Address>
+                      <ns0:deliveryPoint>
+                        <ns2:CharacterString>Box 670</ns2:CharacterString>
+                      </ns0:deliveryPoint>
+                      <ns0:city>
+                        <ns2:CharacterString>Uppsala</ns2:CharacterString>
+                      </ns0:city>
+                      <ns0:postalCode>
+                        <ns2:CharacterString>751 28</ns2:CharacterString>
+                      </ns0:postalCode>
+                      <ns0:country>
+                        <ns2:CharacterString>Sverige</ns2:CharacterString>
+                      </ns0:country>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>kundservice@sgu.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                  <ns0:onlineResource ns3:type="simple">
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>www.sgu.se</ns0:URL>
+                      </ns0:linkage>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onlineResource>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:resourceMaintenance ns3:type="simple">
+            <ns0:MD_MaintenanceInformation>
+              <ns0:maintenanceAndUpdateFrequency>
+                <ns0:MD_MaintenanceFrequencyCode codeListValue="asNeeded" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_MaintenanceFrequencyCode" />
+              </ns0:maintenanceAndUpdateFrequency>
+              <ns0:maintenanceNote ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:maintenanceNote>
+            </ns0:MD_MaintenanceInformation>
+          </ns0:resourceMaintenance>
+          <ns0:descriptiveKeywords ns3:type="simple">
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns5:Anchor ns3:href="http://rdfdata.eionet.europa.eu/inspirethemes/themes/29">Havsområden</ns5:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns5:Anchor ns3:href="http://www.eionet.europa.eu/gemet/inspire_themes">GEMET - INSPIRE themes, version 1.0</ns5:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="https://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords ns3:type="simple">
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Geovetenskap</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Kust och hav</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>Ämnesområde</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-04-17</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords ns3:type="simple">
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/regional">Regional</ns5:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Geografisk utsträckning</ns5:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords ns3:type="simple">
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory/infoMapAccessService">Tjänst för åtkomst till karta</ns5:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory">KOMMISSIONENS FÖRORDNING (EG) nr 1205/2008 av den 3 december 2008 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG om metadata</ns5:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-12-03</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords ns3:type="simple">
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns5:Anchor ns3:href="https://resources.geodata.se/codelist/metadata/initiativ.xml#inspire">Inspire</ns5:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns5:Anchor ns3:href="https://resources.geodata.se/codelist/metadata/initiativ.xml">Initiativ</ns5:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2017-01-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/national">Nationell</ns5:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Spatial scope</ns5:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:resourceConstraints />
+          <ns0:resourceConstraints ns3:type="simple">
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations">inga begränsningar</ns5:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints ns3:type="simple">
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns5:Anchor ns3:href="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply">inga tillämpliga villkor</ns5:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints ns3:type="simple">
+            <ns0:MD_LegalConstraints>
+              <ns0:useConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:useConstraints>
+              <ns0:otherConstraints>
+                <ns5:Anchor ns3:href="http://resources.geodata.se/codelist/metadata/anvandningsrestriktioner.xml#CC01.0">Se https://creativecommons.org/publicdomain/zero/1.0/deed.sv</ns5:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns4:serviceType>
+            <ns2:LocalName>view</ns2:LocalName>
+          </ns4:serviceType>
+          <ns4:extent ns3:type="simple">
+            <ns0:EX_Extent>
+              <ns0:geographicElement ns3:type="simple">
+                <ns0:EX_GeographicDescription>
+                  <ns0:geographicIdentifier ns3:type="simple">
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>produkt:tack_made</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:geographicIdentifier>
+                </ns0:EX_GeographicDescription>
+              </ns0:geographicElement>
+              <ns0:geographicElement ns3:type="simple">
+                <ns0:EX_BoundingPolygon>
+                  <ns0:polygon>
+                    <ns6:Polygon ns6:id="GSE001">
+                      <ns6:exterior>
+                        <ns6:LinearRing>
+                          <ns6:posList srsDimension="2">13.008473905801762 55.74953439951027 13.088084128183112 55.75079915154754 13.090277809626007 55.705897431483244 13.092465296623455 55.660995323741886 13.094646613086803 55.61609282834314 13.01530921658322 55.614834408924956 13.01757481683096 55.569933627147186 12.938334227979568 55.568626106370814 12.940683603006306 55.523727113985046 13.019834039915753 55.52503245297512 13.022086910350546 55.48013088644628 13.024333452520691 55.43522892759781 13.026573690684795 55.39032657646639 13.105461465588693 55.391574537153836 13.184355270117297 55.392771626686326 13.263254853942717 55.39391783681881 13.265221234526595 55.34900911445607 13.344037111076311 55.350102613506465 13.34215996662134 55.39501315965561 13.421070357598861 55.396057587650624 13.499985776215325 55.397051113607475 13.578905971710147 55.39799373067976 13.577292126894391 55.44290887683599 13.656306410493062 55.44380206693081 13.7353249856083 55.44464425056345 13.814347600243582 55.4454354219177 13.893374002321365 55.44617557552915 13.972403939688145 55.446864706285304 14.051437160119526 55.447502809425686 14.052513405120958 55.40258000726874 14.131460010071956 55.40316609987595 14.210409382797873 55.40370124144285 14.209512440954384 55.44862591557824 14.208612973085584 55.49355024805386 14.287744447774383 55.494036053557544 14.28693261662164 55.538960856630766 14.286118494336165 55.583885320222464 14.206806420292292 55.58339788868301 14.20589931575028 55.628321197166706 14.204989645947236 55.673244164650946 14.125498526171512 55.67270363169181 14.124495095138831 55.717625352586396 14.123488820600721 55.76254673073876 14.12247969151144 55.80746776630836 14.202245145331096 55.80801102277587 14.201325114580377 55.85293262793425 14.200402468352923 55.89785389293216 14.199477196446018 55.94277481793921 14.279521963215776 55.9432688284866 14.278686816762704 55.98819024459543 14.358826726692667 55.98863300688032 14.358082233649952 56.03355483047687 14.43831730431638 56.03394616801427 14.437663994799848 56.078868314887295 14.517994241794788 56.07920805092687 14.598326089359593 56.07949552396416 14.59879275986545 56.034572322489666 14.599258101720302 55.989648789165926 14.519112633751442 55.98936228174342 14.519669444470722 55.94443889750155 14.439618350736477 55.94410087120312 14.440266102118165 55.89917772088131 14.360309369246913 55.89878835149296 14.361047535216123 55.85386551933206 14.281185147861323 55.853424982379984 14.282013204469313 55.80850255202709 14.282838916130416 55.763579783238846 14.283662291931801 55.718656675839234 14.36324950973054 55.7190950027737 14.363979353698798 55.67417082328667 14.364707137256896 55.629246306513 14.365432868356805 55.58432145227199 14.444749286918275 55.584706281800834 14.445382529867968 55.5397804472725 14.446013990634075 55.494854276377744 14.366878204782375 55.49447073066861 14.367597825805258 55.449544862948244 14.288553996600161 55.449110910830726 14.289361271858903 55.40418542827885 14.290166282264984 55.359259605731076 14.21130380829766 55.35877622548408 14.132443841034165 55.35824197536689 14.05358663095243 55.357656859057066 13.974732428475393 55.35702088058206 13.973569819329341 55.401942967662904 13.894629504021193 55.401254985451196 13.815692710455195 55.400516065377246 13.73675968981959 55.39972621253551 13.65783069322715 55.39888543237113 13.659350700868564 55.35396843781951 13.580515290484664 55.35307822116903 13.501684388808442 55.352137173859596 13.503378242774836 55.307222867139245 13.42464112544491 55.30623264637558 13.345908997393341 55.30519169273314 13.267182107371331 55.304100013357676 13.18846070402579 55.30295761574227 13.186410865686948 55.347864812732965 13.107606254045531 55.346669716205014 13.028807648975526 55.34542383308824 12.950015299730152 55.3441271719466 12.871229455437648 55.34277974169179 12.873634926417796 55.29788100488747 12.794944682160037 55.29648514061057 12.716261413991764 55.295038610334636 12.713678277569378 55.33993261122689 12.71108788954222 55.3848261992849 12.789949045158835 55.38627755516128 12.787440695483187 55.43117315124936 12.784925289064904 55.47606833975072 12.863972414688534 55.47747353894218 12.861539771674895 55.52237066671899 12.859100270191927 55.567267392048 12.856653883781247 55.6121637148516 12.93597822184076 55.613524701393445 12.933615558970297 55.65842289899516 12.931246213614242 55.703320699117626 12.851740349649505 55.70195515256866 12.84927314831526 55.74685026732356 12.8467989548251 55.7917449792358 12.76711755715705 55.79032323856114 12.764544707540553 55.83521516280104 12.76196455169145 55.88010667855056 12.68210695541252 55.87862838668258 12.602256954217542 55.877098328990854 12.599485236419882 55.92198438439531 12.596705632521692 55.966870019443924 12.676740092686314 55.96840522154489 12.674045194386622 56.01329301720436 12.593918111732913 56.01175523398377 12.591122643100444 56.056640027860894 12.588319195507084 56.10152440092013 12.50801408691516 56.09992924697449 12.505109244862044 56.144810512246686 12.502196094824265 56.189691350136705 12.499274604143595 56.23457176046069 12.418696916355891 56.23291608450246 12.415672898980062 56.277793273169514 12.412640205862201 56.32267002736704 12.493406469349411 56.32433129766878 12.574181172399908 56.32593994843812 12.654964044531084 56.327495968156384 12.652206818836431 56.37238044258733 12.571329188252237 56.37082179326765 12.568469002636117 56.415703216160814 12.48750457571247 56.41408912237386 12.484540885812686 56.45896739206403 12.481568655625551 56.503845233057206 12.562723896945167 56.50546479547822 12.643887437572173 56.5070313707292 12.725059002554385 56.50854494750267 12.806238316767601 56.5100055148717 12.808828178173326 56.46511725996559 12.889919297503294 56.466522427461705 12.971017586842503 56.467874654340854 12.97340918657733 56.422981335837356 12.892406320019047 56.42163139399754 12.81141059514118 56.42022860082979 12.730422285227925 56.418772966425145 12.733092379075921 56.373886360953136 12.813985597080732 56.375339537557046 12.81655321324456 56.330450070239294 12.897358968018496 56.33184813144167 12.89982464970802 56.28695590248789 12.9022832737452 56.2420632751743 12.821666404476607 56.240669923831945 12.82421203727433 56.19577924492197 12.743696476941904 56.19433584218917 12.663188454678684 56.19284005165066 12.660454831469852 56.23772577255123 12.579860665305158 56.23617499362208 12.582688238141813 56.191291883958726 12.585507737670433 56.14640835300521 12.665914272082828 56.147953915532035 12.668632314255068 56.10306736432953 12.748953177747015 56.10455812625875 12.751570294606697 56.05966865454419 12.754179961445178 56.01477877380868 12.756782207324821 55.96988848416008 12.836831713946734 55.971319796827515 12.839334149099594 55.92642669710306 12.841829482592743 55.881533194207634 12.921701487503451 55.88290792362876 12.924097823059282 55.83801171401792 13.003884690911729 55.83933243055341 13.006182549192061 55.79443361132629 13.008473905801762 55.74953439951027</ns6:posList>
+                        </ns6:LinearRing>
+                      </ns6:exterior>
+                    </ns6:Polygon>
+                  </ns0:polygon>
+                </ns0:EX_BoundingPolygon>
+              </ns0:geographicElement>
+              <ns0:geographicElement ns3:type="simple">
+                <ns0:EX_GeographicBoundingBox>
+                  <ns0:westBoundLongitude>
+                    <ns2:Decimal>12.48</ns2:Decimal>
+                  </ns0:westBoundLongitude>
+                  <ns0:eastBoundLongitude>
+                    <ns2:Decimal>14.59</ns2:Decimal>
+                  </ns0:eastBoundLongitude>
+                  <ns0:southBoundLatitude>
+                    <ns2:Decimal>55.29</ns2:Decimal>
+                  </ns0:southBoundLatitude>
+                  <ns0:northBoundLatitude>
+                    <ns2:Decimal>56.53</ns2:Decimal>
+                  </ns0:northBoundLatitude>
+                </ns0:EX_GeographicBoundingBox>
+              </ns0:geographicElement>
+            </ns0:EX_Extent>
+          </ns4:extent>
+          <ns4:coupledResource ns3:type="simple">
+            <ns4:SV_CoupledResource>
+              <ns4:operationName>
+                <ns2:CharacterString>GetCapabilities</ns2:CharacterString>
+              </ns4:operationName>
+              <ns4:identifier>
+                <ns2:CharacterString>fe957417-c0e4-422c-9f3b-2f95504c4ccc</ns2:CharacterString>
+              </ns4:identifier>
+              <ns2:ScopedName>undefined</ns2:ScopedName>
+            </ns4:SV_CoupledResource>
+          </ns4:coupledResource>
+          <ns4:couplingType ns2:nilReason="missing" />
+          <ns4:containsOperations ns2:nilReason="missing" />
+          <ns4:operatesOn uuidref="fe957417-c0e4-422c-9f3b-2f95504c4ccc" ns3:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?service=CSW&amp;request=GetRecordById&amp;version=2.0.2&amp;outputSchema=http://www.isotc211.org/2005/gmd&amp;elementSetName=full&amp;id=fe957417-c0e4-422c-9f3b-2f95504c4ccc" />
+        </ns4:SV_ServiceIdentification>
+      </ns0:identificationInfo>
+      <ns0:distributionInfo ns3:type="simple">
+        <ns0:MD_Distribution>
+          <ns0:distributor ns3:type="simple">
+            <ns0:MD_Distributor>
+              <ns0:distributorContact ns3:type="simple">
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>Kundservice</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Sveriges geologiska undersökning</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo ns3:type="simple">
+                    <ns0:CI_Contact>
+                      <ns0:phone ns3:type="simple">
+                        <ns0:CI_Telephone>
+                          <ns0:voice>
+                            <ns2:CharacterString>+46(0)18-17 90 00</ns2:CharacterString>
+                          </ns0:voice>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address ns3:type="simple">
+                        <ns0:CI_Address>
+                          <ns0:deliveryPoint>
+                            <ns2:CharacterString>Box 670</ns2:CharacterString>
+                          </ns0:deliveryPoint>
+                          <ns0:city>
+                            <ns2:CharacterString>Uppsala</ns2:CharacterString>
+                          </ns0:city>
+                          <ns0:postalCode>
+                            <ns2:CharacterString>751 28</ns2:CharacterString>
+                          </ns0:postalCode>
+                          <ns0:country>
+                            <ns2:CharacterString>Sverige</ns2:CharacterString>
+                          </ns0:country>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>kundservice@sgu.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                      <ns0:onlineResource ns3:type="simple">
+                        <ns0:CI_OnlineResource>
+                          <ns0:linkage>
+                            <ns0:URL>www.sgu.se</ns0:URL>
+                          </ns0:linkage>
+                        </ns0:CI_OnlineResource>
+                      </ns0:onlineResource>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="distributor" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:distributorContact>
+              <ns0:distributorTransferOptions ns3:type="simple">
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine ns3:type="simple">
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://resource.sgu.se/service/wms/inspire/SR-Havsbottenyttacke_25k</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Inspire view services</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Inspire visningstjänst</ns2:CharacterString>
+                      </ns0:description>
+                      <ns0:function>
+                        <ns0:CI_OnLineFunctionCode codeList="http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/resources/codelist/ML_gmxCodelists.xml#CI_OnLineFunctionCode" codeListValue="information" />
+                      </ns0:function>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+            </ns0:MD_Distributor>
+          </ns0:distributor>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine ns3:type="simple">
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://resource.sgu.se/service/wms/inspire/SR-Havsbottenyttacke_25k</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Inspire view services</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Inspire visningstjänst</ns2:CharacterString>
+                  </ns0:description>
+                  <ns0:function>
+                    <ns0:CI_OnLineFunctionCode codeList="http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/resources/codelist/ML_gmxCodelists.xml#CI_OnLineFunctionCode" codeListValue="information" />
+                  </ns0:function>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+        </ns0:MD_Distribution>
+      </ns0:distributionInfo>
+      <ns0:dataQualityInfo ns3:type="simple">
+        <ns0:DQ_DataQuality>
+          <ns0:scope ns3:type="simple">
+            <ns0:DQ_Scope>
+              <ns0:level>
+                <ns0:MD_ScopeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" codeListValue="service" />
+              </ns0:level>
+              <ns0:levelDescription>
+                <ns0:MD_ScopeDescription>
+                  <ns0:other>
+                    <ns2:CharacterString>Tjänst</ns2:CharacterString>
+                  </ns0:other>
+                </ns0:MD_ScopeDescription>
+              </ns0:levelDescription>
+            </ns0:DQ_Scope>
+          </ns0:scope>
+          <ns0:report ns3:type="simple">
+            <ns0:DQ_DomainConsistency>
+              <ns0:result ns3:type="simple">
+                <ns0:DQ_ConformanceResult>
+                  <ns0:specification ns3:type="simple">
+                    <ns0:CI_Citation>
+                      <ns0:title>
+                        <ns2:CharacterString>Kommissionens förordning (EG) nr 976/2009 av den 19 oktober 2009 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG med avseende på nättjänster</ns2:CharacterString>
+                      </ns0:title>
+                      <ns0:date>
+                        <ns0:CI_Date>
+                          <ns0:date>
+                            <ns2:Date>2009-10-20</ns2:Date>
+                          </ns0:date>
+                          <ns0:dateType>
+                            <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                          </ns0:dateType>
+                        </ns0:CI_Date>
+                      </ns0:date>
+                    </ns0:CI_Citation>
+                  </ns0:specification>
+                  <ns0:explanation>
+                    <ns2:CharacterString>Enligt ovanstående specifikation</ns2:CharacterString>
+                  </ns0:explanation>
+                  <ns0:pass>
+                    <ns2:Boolean>true</ns2:Boolean>
+                  </ns0:pass>
+                </ns0:DQ_ConformanceResult>
+              </ns0:result>
+            </ns0:DQ_DomainConsistency>
+          </ns0:report>
+          <ns0:lineage ns3:type="simple">
+            <ns0:LI_Lineage>
+              <ns0:statement>
+                <ns2:CharacterString>Tjänsten skapades ursprungligen hösten 2019.</ns2:CharacterString>
+              </ns0:statement>
+            </ns0:LI_Lineage>
+          </ns0:lineage>
+        </ns0:DQ_DataQuality>
+      </ns0:dataQualityInfo>
+    </ns0:MD_Metadata>
+    

@@ -1,0 +1,621 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:MD_Metadata xmlns:ns0="http://www.isotc211.org/2005/gmd" xmlns:ns2="http://www.isotc211.org/2005/gco" xmlns:ns3="http://www.isotc211.org/2005/srv" xmlns:ns4="http://www.isotc211.org/2005/gmx" xmlns:ns5="http://www.w3.org/1999/xlink" xmlns:ns6="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd https://inspire.ec.europa.eu/draft-schemas/inspire-md-schemas-temp/apiso-inspire/apiso-inspire.xsd">
+      <ns0:fileIdentifier>
+        <ns2:CharacterString>5a434180-4f42-4361-b1ee-def2b47eeafc</ns2:CharacterString>
+      </ns0:fileIdentifier>
+      <ns0:language>
+        <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+      </ns0:language>
+      <ns0:hierarchyLevel>
+        <ns0:MD_ScopeCode codeListValue="service" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" />
+      </ns0:hierarchyLevel>
+      <ns0:hierarchyLevelName>
+        <ns2:CharacterString>Tjänst</ns2:CharacterString>
+      </ns0:hierarchyLevelName>
+      <ns0:contact>
+        <ns0:CI_ResponsibleParty>
+          <ns0:individualName>
+            <ns2:CharacterString>Geodatakontakt SGI</ns2:CharacterString>
+          </ns0:individualName>
+          <ns0:organisationName>
+            <ns2:CharacterString>Statens geotekniska institut</ns2:CharacterString>
+          </ns0:organisationName>
+          <ns0:contactInfo>
+            <ns0:CI_Contact>
+              <ns0:phone>
+                <ns0:CI_Telephone>
+                  <ns0:voice>
+                    <ns2:CharacterString>+4613201800</ns2:CharacterString>
+                  </ns0:voice>
+                </ns0:CI_Telephone>
+              </ns0:phone>
+              <ns0:address>
+                <ns0:CI_Address>
+                  <ns0:city>
+                    <ns2:CharacterString>LINKÖPING</ns2:CharacterString>
+                  </ns0:city>
+                  <ns0:postalCode>
+                    <ns2:CharacterString>581 93</ns2:CharacterString>
+                  </ns0:postalCode>
+                  <ns0:electronicMailAddress>
+                    <ns2:CharacterString>geodata@sgi.se</ns2:CharacterString>
+                  </ns0:electronicMailAddress>
+                </ns0:CI_Address>
+              </ns0:address>
+              <ns0:onlineResource>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>www.swedgeo.se</ns0:URL>
+                  </ns0:linkage>
+                </ns0:CI_OnlineResource>
+              </ns0:onlineResource>
+            </ns0:CI_Contact>
+          </ns0:contactInfo>
+          <ns0:role>
+            <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+          </ns0:role>
+        </ns0:CI_ResponsibleParty>
+      </ns0:contact>
+      <ns0:dateStamp>
+        <ns2:DateTime>2026-10-11T09:52:19.05Z</ns2:DateTime>
+      </ns0:dateStamp>
+      <ns0:metadataStandardName>
+        <ns2:CharacterString>SS-EN ISO 19115:2005-geodata.se</ns2:CharacterString>
+      </ns0:metadataStandardName>
+      <ns0:metadataStandardVersion>
+        <ns2:CharacterString>4.0</ns2:CharacterString>
+      </ns0:metadataStandardVersion>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/3006</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/4258</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:identificationInfo>
+        <ns3:SV_ServiceIdentification>
+          <ns0:citation>
+            <ns0:CI_Citation>
+              <ns0:title>
+                <ns2:CharacterString>NZ.Naturliga Riskområden, Skredriskkartering Göta Älv.ATOM</ns2:CharacterString>
+              </ns0:title>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2015-12-21</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="creation" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2015-12-21</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2026-10-11</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeList="http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/resources/codelist/ML_gmxCodelists.xml#CI_DateTypeCode" codeListValue="revision" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+            </ns0:CI_Citation>
+          </ns0:citation>
+          <ns0:abstract>
+            <ns2:CharacterString>Göta älvdalen är ett av Sveriges mest skredutsatta områden. Flera stora skred har skett i modern tid och vår kartläggning av skredrisker visar att många områden längs Göta älv har fortsatt hög risk för skred. 
+
+På uppdrag av regeringen kartlades skredriskerna längs hela Göta älv inklusive Nordre älv 2009-2011 mot bakgrund av behoven att i framtiden hantera ökade flöden i älven. I uppdraget kartlades både dagens situation och den förändring som sker till följd av klimatförändringen. I uppdrag ingick också att förbättra och utveckla metoderna för kartering och värdering av riskerna. Uppdraget har inneburit en samlad riskanalys med beräkningar av sannolikheten för skred och värdering av de konsekvenser som skred kan ge upphov till. Genom att identifiera olika riskområden har en bedömning gjorts av var geotekniska förstärkningsåtgärder bör utföras. En översiktlig kostnadsbedömning av de geotekniska delarna av förstärkningsåtgärderna har utförts för områden med höga skredrisker. Vidare presenteras en samlad bedömning av de geotekniska förutsättningarna för ökade flöden i Göta älv.
+
+I april 2012 redovisades det s k Göta älvuppdraget (GÄU) i form av tre huvudrapporter - 1.Samhällskonsekvenser; 2.Kartläggning; 3.Kartor (33 st A3-blad 1:10.000) - samt 34 tekniska delrapporter. Se vidare www.sgi.se samt https://www.sgi.se/globalassets/publikationer/gota-alvutredningen/gau_slutrapport_del3.pdf (Del 3 kartor). Risk är en kombination av sannolikheten för skred (kvalificerat geotekniskt bedömningsarbete baserat på en stor mängd digitala data, bla en detaljerad terrängmodell för land och älv) och konsekvensen av ett skred (där hänsyn har tagits till liv/befolkning, fastighetsvärden, transportinfrastruktur, energi- och teledistribution, miljöfarlig 
+verksamhet mm). Redovisning sker enligt direktiven i regeringsuppdraget och enligt rådande fackmässiga och geotekniska analysmodeller. 
+
+[Geoteknik]</ns2:CharacterString>
+          </ns0:abstract>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName>
+                <ns2:CharacterString>Geodatakontakt SGI</ns2:CharacterString>
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Statens geotekniska institut</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice>
+                        <ns2:CharacterString>+4613201800</ns2:CharacterString>
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:city>
+                        <ns2:CharacterString>LINKÖPING</ns2:CharacterString>
+                      </ns0:city>
+                      <ns0:postalCode>
+                        <ns2:CharacterString>581 93</ns2:CharacterString>
+                      </ns0:postalCode>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>geodata@sgi.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                  <ns0:onlineResource>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>www.swedgeo.se</ns0:URL>
+                      </ns0:linkage>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onlineResource>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:graphicOverview>
+            <ns0:MD_BrowseGraphic>
+              <ns0:fileName>
+                <ns2:CharacterString>https://gis.sgi.se/dokument/geodatasezip/illustrationer_geodataportalen/gau_skredrisker_illustration.png</ns2:CharacterString>
+              </ns0:fileName>
+              <ns0:fileDescription ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:fileDescription>
+            </ns0:MD_BrowseGraphic>
+          </ns0:graphicOverview>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="">Natural risk zones</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>GEMET - INSPIRE themes version 1.0</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://rdfdata.eionet.europa.eu/inspirethemes/themes/25">Naturliga riskområden</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://www.eionet.europa.eu/gemet/inspire_themes">GEMET - INSPIRE themes, version 1.0</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="https://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory/infoFeatureAccessService">Tjänst för åtkomst till objekt</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory">KOMMISSIONENS FÖRORDNING (EG) nr 1205/2008 av den 3 december 2008 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG om metadata</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-12-03</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Inspire</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>Initiativ</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2017-01-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/national">Nationell</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Spatial scope</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:resourceConstraints />
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints ns2:nilReason="missing">
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown" />
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations">Inga begränsningar för allmänhetens tillgång</ns4:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:useConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:useConstraints>
+              <ns0:otherConstraints>
+                <ns4:Anchor ns5:href="http://resources.geodata.se/codelist/metadata/anvandningsrestriktioner.xml#CC01.0">https://creativecommons.org/licenses/by/4.0/deed.sv. Se även https://gis.sgi.se/dokument/geodatasezip/Ansvarsfriskrivning_skredriskkarteringar_vs_fastigheter.pdf</ns4:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns3:serviceType>
+            <ns2:LocalName>download</ns2:LocalName>
+          </ns3:serviceType>
+          <ns3:extent>
+            <ns0:EX_Extent>
+              <ns0:geographicElement>
+                <ns0:EX_BoundingPolygon>
+                  <ns0:polygon />
+                </ns0:EX_BoundingPolygon>
+              </ns0:geographicElement>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicBoundingBox>
+                  <ns0:westBoundLongitude>
+                    <ns2:Decimal>11.77</ns2:Decimal>
+                  </ns0:westBoundLongitude>
+                  <ns0:eastBoundLongitude>
+                    <ns2:Decimal>12.51</ns2:Decimal>
+                  </ns0:eastBoundLongitude>
+                  <ns0:southBoundLatitude>
+                    <ns2:Decimal>57.68</ns2:Decimal>
+                  </ns0:southBoundLatitude>
+                  <ns0:northBoundLatitude>
+                    <ns2:Decimal>58.41</ns2:Decimal>
+                  </ns0:northBoundLatitude>
+                </ns0:EX_GeographicBoundingBox>
+              </ns0:geographicElement>
+              <ns0:temporalElement>
+                <ns0:EX_TemporalExtent>
+                  <ns0:extent>
+                    <ns6:TimePeriod ns6:id="d1041e305a0">
+                      <ns6:beginPosition>2009</ns6:beginPosition>
+                      <ns6:endPosition>2011</ns6:endPosition>
+                    </ns6:TimePeriod>
+                  </ns0:extent>
+                </ns0:EX_TemporalExtent>
+              </ns0:temporalElement>
+            </ns0:EX_Extent>
+          </ns3:extent>
+          <ns3:coupledResource>
+            <ns3:SV_CoupledResource>
+              <ns3:operationName>
+                <ns2:CharacterString>GetCapabilities</ns2:CharacterString>
+              </ns3:operationName>
+              <ns3:identifier>
+                <ns2:CharacterString>323f5b12-6dc7-41d7-859b-81f5d49c5fa8</ns2:CharacterString>
+              </ns3:identifier>
+              <ns2:ScopedName>undefined</ns2:ScopedName>
+            </ns3:SV_CoupledResource>
+          </ns3:coupledResource>
+          <ns3:couplingType ns2:nilReason="missing" />
+          <ns3:containsOperations ns2:nilReason="missing" />
+          <ns3:operatesOn uuidref="e77a5563-2096-4f01-8617-b6184f8833f3" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?service=CSW&amp;request=GetRecordById&amp;version=2.0.2&amp;outputSchema=http://www.isotc211.org/2005/gmd&amp;elementSetName=full&amp;id=323f5b12-6dc7-41d7-859b-81f5d49c5fa8" />
+        </ns3:SV_ServiceIdentification>
+      </ns0:identificationInfo>
+      <ns0:distributionInfo>
+        <ns0:MD_Distribution>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>GML 3.1</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>3.2.1</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>ESRI Shape</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>10.3</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributor>
+            <ns0:MD_Distributor>
+              <ns0:distributorContact>
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>GIS Support GIS Support</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Statens geotekniska institut</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo>
+                    <ns0:CI_Contact>
+                      <ns0:phone>
+                        <ns0:CI_Telephone>
+                          <ns0:voice>
+                            <ns2:CharacterString>+4613201800</ns2:CharacterString>
+                          </ns0:voice>
+                          <ns0:facsimile>
+                            <ns2:CharacterString>020-43 00 23</ns2:CharacterString>
+                          </ns0:facsimile>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address>
+                        <ns0:CI_Address>
+                          <ns0:deliveryPoint>
+                            <ns2:CharacterString>Lantmäterigatan 2D</ns2:CharacterString>
+                          </ns0:deliveryPoint>
+                          <ns0:city>
+                            <ns2:CharacterString>Gävle</ns2:CharacterString>
+                          </ns0:city>
+                          <ns0:postalCode>
+                            <ns2:CharacterString>802 64</ns2:CharacterString>
+                          </ns0:postalCode>
+                          <ns0:country>
+                            <ns2:CharacterString>Sverige</ns2:CharacterString>
+                          </ns0:country>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>geodata@sgi.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                      <ns0:onlineResource>
+                        <ns0:CI_OnlineResource>
+                          <ns0:linkage>
+                            <ns0:URL>http://www.metria.se/</ns0:URL>
+                          </ns0:linkage>
+                        </ns0:CI_OnlineResource>
+                      </ns0:onlineResource>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:distributorContact>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>GML 3.1</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>3.2.1</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>ESRI Shape</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>10.3</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://gis.sgi.se/inspire_nedladdning/SGI_TopAtomFeed_GotaAlv.xml</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>SGI Inspire Feature Download service, ATOM</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>SGI Inspire Nedladdningstjänst, ATOM, Göta Älv</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://mapsext.sgi.se/geoserver/inspire_gotaalv/wms?</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>SGI Inspire View Service</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Naturliga Riskområden, Göta Älv</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+            </ns0:MD_Distributor>
+          </ns0:distributor>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://gis.sgi.se/inspire_nedladdning/SGI_TopAtomFeed_GotaAlv.xml</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>SGI Inspire Feature Download service, ATOM</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>SGI Inspire Nedladdningstjänst, ATOM, Göta Älv</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://mapsext.sgi.se/geoserver/inspire_gotaalv/wms?</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>SGI Inspire View Service</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Naturliga Riskområden, Göta Älv</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+        </ns0:MD_Distribution>
+      </ns0:distributionInfo>
+      <ns0:dataQualityInfo>
+        <ns0:DQ_DataQuality>
+          <ns0:scope>
+            <ns0:DQ_Scope>
+              <ns0:level>
+                <ns0:MD_ScopeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" codeListValue="service" />
+              </ns0:level>
+              <ns0:levelDescription>
+                <ns0:MD_ScopeDescription>
+                  <ns0:other>
+                    <ns2:CharacterString>Tjänst</ns2:CharacterString>
+                  </ns0:other>
+                </ns0:MD_ScopeDescription>
+              </ns0:levelDescription>
+            </ns0:DQ_Scope>
+          </ns0:scope>
+          <ns0:report>
+            <ns0:DQ_DomainConsistency>
+              <ns0:result>
+                <ns0:DQ_ConformanceResult>
+                  <ns0:specification>
+                    <ns0:CI_Citation>
+                      <ns0:title>
+                        <ns2:CharacterString>Kommissionens förordning (EG) nr 976/2009 av den 19 oktober 2009 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG med avseende på nättjänster</ns2:CharacterString>
+                      </ns0:title>
+                      <ns0:date>
+                        <ns0:CI_Date>
+                          <ns0:date>
+                            <ns2:Date>2009-10-20</ns2:Date>
+                          </ns0:date>
+                          <ns0:dateType>
+                            <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                          </ns0:dateType>
+                        </ns0:CI_Date>
+                      </ns0:date>
+                    </ns0:CI_Citation>
+                  </ns0:specification>
+                  <ns0:explanation>
+                    <ns2:CharacterString>Enligt ovanstående specifikation</ns2:CharacterString>
+                  </ns0:explanation>
+                  <ns0:pass>
+                    <ns2:Boolean>true</ns2:Boolean>
+                  </ns0:pass>
+                </ns0:DQ_ConformanceResult>
+              </ns0:result>
+            </ns0:DQ_DomainConsistency>
+          </ns0:report>
+        </ns0:DQ_DataQuality>
+      </ns0:dataQualityInfo>
+    </ns0:MD_Metadata>
+    

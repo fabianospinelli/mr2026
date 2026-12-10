@@ -1,0 +1,853 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:MD_Metadata xmlns:ns0="http://www.isotc211.org/2005/gmd" xmlns:ns2="http://www.isotc211.org/2005/gco" xmlns:ns3="http://www.isotc211.org/2005/gmx" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:ns5="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd https://inspire.ec.europa.eu/draft-schemas/inspire-md-schemas-temp/apiso-inspire/apiso-inspire.xsd">
+      <ns0:fileIdentifier>
+        <ns2:CharacterString>e317c48b-2a5e-4590-a2d5-c79900541d13</ns2:CharacterString>
+      </ns0:fileIdentifier>
+      <ns0:language>
+        <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+      </ns0:language>
+      <ns0:hierarchyLevel>
+        <ns0:MD_ScopeCode codeListValue="dataset" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" />
+      </ns0:hierarchyLevel>
+      <ns0:contact>
+        <ns0:CI_ResponsibleParty>
+          <ns0:individualName>
+            <ns2:CharacterString>GIS-support</ns2:CharacterString>
+          </ns0:individualName>
+          <ns0:organisationName>
+            <ns2:CharacterString>Jordbruksverket</ns2:CharacterString>
+          </ns0:organisationName>
+          <ns0:contactInfo>
+            <ns0:CI_Contact>
+              <ns0:phone>
+                <ns0:CI_Telephone>
+                  <ns0:voice>
+                    <ns2:CharacterString>036-155000</ns2:CharacterString>
+                  </ns0:voice>
+                </ns0:CI_Telephone>
+              </ns0:phone>
+              <ns0:address>
+                <ns0:CI_Address>
+                  <ns0:electronicMailAddress>
+                    <ns2:CharacterString>gis.support@jordbruksverket.se</ns2:CharacterString>
+                  </ns0:electronicMailAddress>
+                </ns0:CI_Address>
+              </ns0:address>
+            </ns0:CI_Contact>
+          </ns0:contactInfo>
+          <ns0:role>
+            <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+          </ns0:role>
+        </ns0:CI_ResponsibleParty>
+      </ns0:contact>
+      <ns0:dateStamp>
+        <ns2:DateTime>2025-03-26T15:10:47</ns2:DateTime>
+      </ns0:dateStamp>
+      <ns0:metadataStandardName>
+        <ns2:CharacterString>SS-EN ISO 19115:2005-geodata.se</ns2:CharacterString>
+      </ns0:metadataStandardName>
+      <ns0:metadataStandardVersion>
+        <ns2:CharacterString>4.0</ns2:CharacterString>
+      </ns0:metadataStandardVersion>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/3006</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/4258</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:identificationInfo>
+        <ns0:MD_DataIdentification>
+          <ns0:citation>
+            <ns0:CI_Citation>
+              <ns0:title>
+                <ns2:CharacterString>Jordbruksskiften</ns2:CharacterString>
+              </ns0:title>
+              <ns0:alternateTitle>
+                <ns2:CharacterString>Skiften</ns2:CharacterString>
+              </ns0:alternateTitle>
+              <ns0:alternateTitle>
+                <ns2:CharacterString>Grödkod</ns2:CharacterString>
+              </ns0:alternateTitle>
+              <ns0:alternateTitle>
+                <ns2:CharacterString>Block</ns2:CharacterString>
+              </ns0:alternateTitle>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2022-02-15</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="creation" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2024-10-09</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="revision" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:identifier>
+                <ns0:MD_Identifier>
+                  <ns0:code>
+                    <ns2:CharacterString>a97f1e11-9538-42d8-b501-2b64a303ba1d</ns2:CharacterString>
+                  </ns0:code>
+                </ns0:MD_Identifier>
+              </ns0:identifier>
+              <ns0:citedResponsibleParty>
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>GIS-support</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Jorbruksverket</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo>
+                    <ns0:CI_Contact>
+                      <ns0:phone>
+                        <ns0:CI_Telephone>
+                          <ns0:voice>
+                            <ns2:CharacterString>036-15500</ns2:CharacterString>
+                          </ns0:voice>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address>
+                        <ns0:CI_Address>
+                          <ns0:deliveryPoint ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:deliveryPoint>
+                          <ns0:city ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:city>
+                          <ns0:administrativeArea ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:administrativeArea>
+                          <ns0:postalCode ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:postalCode>
+                          <ns0:country ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:country>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>gis.support@jordbruksverket.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:citedResponsibleParty>
+            </ns0:CI_Citation>
+          </ns0:citation>
+          <ns0:abstract>
+            <ns2:CharacterString>Ett skifte är ett sammanhängande markområde inom ett block där en jordbrukare odlar en gröda eller sköter marken på ett annat sätt. 
+För att få ersättning för jordbruksstöd (EU-stöd) ansöker lantbrukare om stöd hos Jordbruksverket via en SAM-ansökan. 
+
+Informationsmängden innehåller skiften där ansökt areal och beslutad areal är densamma. Datan gäller för föregående år. Informationsmängden är begränsad till Gårdsstöd.
+
+Grödkodslistan nås via: https://jordbruksverket.se/stod/lantbruk-skogsbruk-och-tradgard/sam-ansokan-och-allmant-om-jordbrukarstoden/grodkoder</ns2:CharacterString>
+          </ns0:abstract>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Jordbruksverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:positionName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:positionName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice>
+                        <ns2:CharacterString>036-155000</ns2:CharacterString>
+                      </ns0:voice>
+                      <ns0:facsimile ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:facsimile>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:deliveryPoint ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:deliveryPoint>
+                      <ns0:city ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:city>
+                      <ns0:administrativeArea ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:administrativeArea>
+                      <ns0:postalCode ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:postalCode>
+                      <ns0:country ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:country>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>gis.support@jordbruksverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Jordbruksverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:positionName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:positionName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice>
+                        <ns2:CharacterString>036-155000</ns2:CharacterString>
+                      </ns0:voice>
+                      <ns0:facsimile ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:facsimile>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:deliveryPoint ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:deliveryPoint>
+                      <ns0:city ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:city>
+                      <ns0:administrativeArea ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:administrativeArea>
+                      <ns0:postalCode ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:postalCode>
+                      <ns0:country ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:country>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>gis.support@jordbruksverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:resourceMaintenance>
+            <ns0:MD_MaintenanceInformation>
+              <ns0:maintenanceAndUpdateFrequency>
+                <ns0:MD_MaintenanceFrequencyCode codeListValue="annually" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_MaintenanceFrequencyCode" />
+              </ns0:maintenanceAndUpdateFrequency>
+              <ns0:maintenanceNote ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:maintenanceNote>
+            </ns0:MD_MaintenanceInformation>
+          </ns0:resourceMaintenance>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/theme/lu">Markanvändning</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://www.eionet.europa.eu/gemet/inspire_themes">GEMET - INSPIRE themes, version 1.0</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="https://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Inspire</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>HVD</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Öppna data</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="https://resources.geodata.se/codelist/metadata/initiativ.xml">Initiativ</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2017-01-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                  <ns0:identifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>https://www.geodata.se:443/geodataportalen/srv/swe/thesaurus.download?ref=external.theme.Initiativ</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:identifier>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/IACSData/gsaa">GEOSPATIALA STÖDSYSTEMET</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/IACSData/iacs">IAKS</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/IACSData">Uppgifter från det integrerade administrations- och kontrollsystemet</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2021-06-08</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                  <ns0:identifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>https://www.geodata.se:443/geodataportalen/srv/swe/thesaurus.download?ref=external.theme.IACSDataSwedish</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:identifier>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Common Agricultural Policy</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="https://www.eionet.europa.eu/gemet/en/concept/13102">GEMET - Concepts, version 4.1.3</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-01-28</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">Publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://data.europa.eu/bna/c_ac64a52d">Geospatiala data</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://publications.europa.eu/resource/dataset/high-value-dataset-category">Kategori för värdefulla datamängder</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2023-09-27</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                  <ns0:identifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>https://www.geodata.se:443/geodataportalen/srv/swe/thesaurus.download?ref=external.theme.hvd-catagories-skos</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:identifier>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://publications.europa.eu/resource/authority/data-theme/AGRI">Jordbruk, fiske, skogsbruk och livsmedel</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>Kategori enligt DCAT-AP</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2023-09-27</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                  <ns0:identifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>https://www.geodata.se:443/geodataportalen/srv/swe/thesaurus.download?ref=external.theme.hvd-data-theme-skos</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:identifier>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/national">Nationell</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Spatial scope</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:resourceConstraints />
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations">Inga begränsningar för allmänhetens tillgång</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown">Villkor för åtkomst och användning okänd</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:useConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:useConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/conditionsUnknown">Villkor för åtkomst och användning okänd</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:spatialRepresentationType>
+            <ns0:MD_SpatialRepresentationTypeCode codeListValue="vector" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_SpatialRepresentationTypeCode" />
+          </ns0:spatialRepresentationType>
+          <ns0:language>
+            <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+          </ns0:language>
+          <ns0:topicCategory>
+            <ns0:MD_TopicCategoryCode>farming</ns0:MD_TopicCategoryCode>
+          </ns0:topicCategory>
+          <ns0:extent>
+            <ns0:EX_Extent>
+              <ns0:description>
+                <ns2:CharacterString>Rikstäckande</ns2:CharacterString>
+              </ns0:description>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicDescription>
+                  <ns0:geographicIdentifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>Rikstäckande</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:geographicIdentifier>
+                </ns0:EX_GeographicDescription>
+              </ns0:geographicElement>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicBoundingBox>
+                  <ns0:westBoundLongitude>
+                    <ns2:Decimal>10.50</ns2:Decimal>
+                  </ns0:westBoundLongitude>
+                  <ns0:eastBoundLongitude>
+                    <ns2:Decimal>24.50</ns2:Decimal>
+                  </ns0:eastBoundLongitude>
+                  <ns0:southBoundLatitude>
+                    <ns2:Decimal>55.10</ns2:Decimal>
+                  </ns0:southBoundLatitude>
+                  <ns0:northBoundLatitude>
+                    <ns2:Decimal>69.10</ns2:Decimal>
+                  </ns0:northBoundLatitude>
+                </ns0:EX_GeographicBoundingBox>
+              </ns0:geographicElement>
+              <ns0:temporalElement>
+                <ns0:EX_TemporalExtent>
+                  <ns0:extent>
+                    <ns5:TimePeriod ns5:id="d182803e770a1051934">
+                      <ns5:beginPosition>2021-01-01</ns5:beginPosition>
+                      <ns5:endPosition>2021-12-31</ns5:endPosition>
+                    </ns5:TimePeriod>
+                  </ns0:extent>
+                </ns0:EX_TemporalExtent>
+              </ns0:temporalElement>
+            </ns0:EX_Extent>
+          </ns0:extent>
+        </ns0:MD_DataIdentification>
+      </ns0:identificationInfo>
+      <ns0:distributionInfo>
+        <ns0:MD_Distribution>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>GML</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>GML 3.2.1</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributor>
+            <ns0:MD_Distributor>
+              <ns0:distributorContact>
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>GIS</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Jordbruksverket</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo>
+                    <ns0:CI_Contact>
+                      <ns0:phone>
+                        <ns0:CI_Telephone>
+                          <ns0:voice>
+                            <ns2:CharacterString>036-155000</ns2:CharacterString>
+                          </ns0:voice>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address>
+                        <ns0:CI_Address>
+                          <ns0:deliveryPoint>
+                            <ns2:CharacterString>Norra Klaragatan 18</ns2:CharacterString>
+                          </ns0:deliveryPoint>
+                          <ns0:city>
+                            <ns2:CharacterString>Karlstad</ns2:CharacterString>
+                          </ns0:city>
+                          <ns0:postalCode>
+                            <ns2:CharacterString>651 81</ns2:CharacterString>
+                          </ns0:postalCode>
+                          <ns0:country>
+                            <ns2:CharacterString>Sverige</ns2:CharacterString>
+                          </ns0:country>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>gis.support@jordbruksverket.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="distributor" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:distributorContact>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>GML</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>GML 3.2.1</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/atom-datasetfeed-jordbruksskiften.xml</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Atom dataset feed för datamängden Jordbruksskiften</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Atom dataset feed för datamängden Jordbruksskiften</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/20250326/jordbruksskiften.gml.zip</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Nedladdning</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Nerladdningsbar GML-fil</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Nerladdningsbar fil</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>http://epub.sjv.se/inspire/inspire/ows?service=WMS&amp;request=GetCapabilities&amp;layer=arslager_skifte</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Jordbruksverkets visningstjänst (WMS)</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Jordbruksverkets visningstjänst (WMS)</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>http://epub.sjv.se/inspire/inspire/ows?service=WFS&amp;request=GetCapabilities&amp;TYPENAMES=senaste_arslager_skifte</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Jordbruksverkets nedladdningstjänst (WFS)</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Jordbruksverkets nedladdningstjänst (WFS)</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+            </ns0:MD_Distributor>
+          </ns0:distributor>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/atom-datasetfeed-jordbruksskiften.xml</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Atom dataset feed för datamängden Jordbruksskiften</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Atom dataset feed för datamängden Jordbruksskiften</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://cdn.jordbruksverket.se/inspire/atom/jordbruksskiften/20250326/jordbruksskiften.gml.zip</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Nedladdning</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Nerladdningsbar GML-fil</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Nerladdningsbar fil</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>http://epub.sjv.se/inspire/inspire/ows?service=WMS&amp;request=GetCapabilities&amp;layer=arslager_skifte</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Jordbruksverkets visningstjänst (WMS)</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Jordbruksverkets visningstjänst (WMS)</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>http://epub.sjv.se/inspire/inspire/ows?service=WFS&amp;request=GetCapabilities&amp;TYPENAMES=senaste_arslager_skifte</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Jordbruksverkets nedladdningstjänst (WFS)</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Jordbruksverkets nedladdningstjänst (WFS)</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+        </ns0:MD_Distribution>
+      </ns0:distributionInfo>
+      <ns0:dataQualityInfo>
+        <ns0:DQ_DataQuality>
+          <ns0:scope>
+            <ns0:DQ_Scope>
+              <ns0:level>
+                <ns0:MD_ScopeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" codeListValue="dataset" />
+              </ns0:level>
+            </ns0:DQ_Scope>
+          </ns0:scope>
+          <ns0:report>
+            <ns0:DQ_CompletenessOmission>
+              <ns0:nameOfMeasure>
+                <ns2:CharacterString>Yttäckning - täckningsgrad</ns2:CharacterString>
+              </ns0:nameOfMeasure>
+              <ns0:result>
+                <ns0:DQ_QuantitativeResult>
+                  <ns0:valueType>
+                    <ns2:RecordType>kvot</ns2:RecordType>
+                  </ns0:valueType>
+                  <ns0:valueUnit ns4:title="km2" />
+                  <ns0:value>
+                    <ns2:Record>449964/449964</ns2:Record>
+                  </ns0:value>
+                </ns0:DQ_QuantitativeResult>
+              </ns0:result>
+            </ns0:DQ_CompletenessOmission>
+          </ns0:report>
+          <ns0:report>
+            <ns0:DQ_DomainConsistency>
+              <ns0:result>
+                <ns0:DQ_ConformanceResult>
+                  <ns0:specification>
+                    <ns0:CI_Citation>
+                      <ns0:title>
+                        <ns2:CharacterString>Kommissionens förordning (eu) nr 1089/2010 av den 23 november 2010 om genomförande av Europaparlamentets och rådets direktiv 2007/2/eg vad gäller interoperabilitet för rumsliga datamängder och datatjänster</ns2:CharacterString>
+                      </ns0:title>
+                      <ns0:date>
+                        <ns0:CI_Date>
+                          <ns0:date>
+                            <ns2:Date>2010-12-08</ns2:Date>
+                          </ns0:date>
+                          <ns0:dateType>
+                            <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                          </ns0:dateType>
+                        </ns0:CI_Date>
+                      </ns0:date>
+                    </ns0:CI_Citation>
+                  </ns0:specification>
+                  <ns0:explanation>
+                    <ns2:CharacterString>https://www.geodata.se/globalassets/dokumentarkiv/regelverk/inspire/ir_interoperabilitet.pdf</ns2:CharacterString>
+                  </ns0:explanation>
+                  <ns0:pass>
+                    <ns2:Boolean>true</ns2:Boolean>
+                  </ns0:pass>
+                </ns0:DQ_ConformanceResult>
+              </ns0:result>
+            </ns0:DQ_DomainConsistency>
+          </ns0:report>
+          <ns0:lineage>
+            <ns0:LI_Lineage>
+              <ns0:statement>
+                <ns2:CharacterString>Ursprungligen (1997) användes Lantmäteriets marktäckelager åker  för att få fram jordbruksblocken. Sedan dess används de av Lantmäteriet producerade ortofotona för att uppdatera gränserna, samt fältbesök.</ns2:CharacterString>
+              </ns0:statement>
+            </ns0:LI_Lineage>
+          </ns0:lineage>
+        </ns0:DQ_DataQuality>
+      </ns0:dataQualityInfo>
+    </ns0:MD_Metadata>
+    

@@ -1,0 +1,585 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:MD_Metadata xmlns:ns0="http://www.isotc211.org/2005/gmd" xmlns:ns2="http://www.isotc211.org/2005/gco" xmlns:ns3="http://www.isotc211.org/2005/srv" xmlns:ns4="http://www.isotc211.org/2005/gmx" xmlns:ns5="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd https://inspire.ec.europa.eu/draft-schemas/inspire-md-schemas-temp/apiso-inspire/apiso-inspire.xsd">
+      <ns0:fileIdentifier>
+        <ns2:CharacterString>57cda6ac-a9bd-4b22-ae1a-98c1ab44f3fc</ns2:CharacterString>
+      </ns0:fileIdentifier>
+      <ns0:language>
+        <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+      </ns0:language>
+      <ns0:hierarchyLevel>
+        <ns0:MD_ScopeCode codeListValue="service" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" />
+      </ns0:hierarchyLevel>
+      <ns0:hierarchyLevelName>
+        <ns2:CharacterString>Tjänst</ns2:CharacterString>
+      </ns0:hierarchyLevelName>
+      <ns0:contact>
+        <ns0:CI_ResponsibleParty>
+          <ns0:individualName>
+            <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+          </ns0:individualName>
+          <ns0:organisationName>
+            <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+          </ns0:organisationName>
+          <ns0:contactInfo>
+            <ns0:CI_Contact>
+              <ns0:phone>
+                <ns0:CI_Telephone>
+                  <ns0:voice ns2:nilReason="missing">
+                    <ns2:CharacterString />
+                  </ns0:voice>
+                </ns0:CI_Telephone>
+              </ns0:phone>
+              <ns0:address>
+                <ns0:CI_Address>
+                  <ns0:electronicMailAddress>
+                    <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                  </ns0:electronicMailAddress>
+                </ns0:CI_Address>
+              </ns0:address>
+            </ns0:CI_Contact>
+          </ns0:contactInfo>
+          <ns0:role>
+            <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+          </ns0:role>
+        </ns0:CI_ResponsibleParty>
+      </ns0:contact>
+      <ns0:dateStamp>
+        <ns2:DateTime>2026-04-29T07:08:08.612Z</ns2:DateTime>
+      </ns0:dateStamp>
+      <ns0:metadataStandardName>
+        <ns2:CharacterString>SS-EN ISO 19115:2005-geodata.se</ns2:CharacterString>
+      </ns0:metadataStandardName>
+      <ns0:metadataStandardVersion>
+        <ns2:CharacterString>4.0</ns2:CharacterString>
+      </ns0:metadataStandardVersion>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/3006</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:identificationInfo>
+        <ns3:SV_ServiceIdentification>
+          <ns0:citation>
+            <ns0:CI_Citation>
+              <ns0:title>
+                <ns2:CharacterString>Stationsregister, nedladdningstjänst WFS</ns2:CharacterString>
+              </ns0:title>
+              <ns0:alternateTitle>
+                <ns2:CharacterString>WMS tjänst för stationsregister</ns2:CharacterString>
+              </ns0:alternateTitle>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2016-08-01</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="creation" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2024-10-09</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="revision" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:identifier>
+                <ns0:RS_Identifier>
+                  <ns0:code>
+                    <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/3006</ns2:CharacterString>
+                  </ns0:code>
+                </ns0:RS_Identifier>
+              </ns0:identifier>
+            </ns0:CI_Citation>
+          </ns0:citation>
+          <ns0:abstract>
+            <ns2:CharacterString>Nedladdningstjänst för datamängden: Stationsregistret</ns2:CharacterString>
+          </ns0:abstract>
+          <ns0:status>
+            <ns0:MD_ProgressCode codeListValue="onGoing" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" />
+          </ns0:status>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:resourceMaintenance>
+            <ns0:MD_MaintenanceInformation>
+              <ns0:maintenanceAndUpdateFrequency>
+                <ns0:MD_MaintenanceFrequencyCode codeListValue="continual" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_MaintenanceFrequencyCode" />
+              </ns0:maintenanceAndUpdateFrequency>
+              <ns0:maintenanceNote>
+                <ns2:CharacterString>System under uppbyggande.</ns2:CharacterString>
+              </ns0:maintenanceNote>
+            </ns0:MD_MaintenanceInformation>
+          </ns0:resourceMaintenance>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://rdfdata.eionet.europa.eu/inspirethemes/themes/20">Anläggningar för miljöövervakning</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://www.eionet.europa.eu/gemet/inspire_themes">GEMET - INSPIRE themes, version 1.0</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="https://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory/infoFeatureAccessService">Tjänst för åtkomst till objekt</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialDataServiceCategory">KOMMISSIONENS FÖRORDNING (EG) nr 1205/2008 av den 3 december 2008 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG om metadata</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-12-03</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://data.europa.eu/bna/c_dd313021">Jordobservation och miljö</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://data.europa.eu/bna/asd487ae75">Kategori för värdefulla datamängder</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2023-09-27</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Inspire</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Öppna data</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Värdefulla datamängder</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>Initiativ</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2017-01-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/national">Nationell</ns4:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Spatial scope</ns4:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:resourceConstraints />
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns4:Anchor ns5:href="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations">There are no limitations on public access to spatial data sets and services.</ns4:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns4:Anchor ns5:href="https://resources.geodata.se/codelist/metadata/atkomstrestriktioner.xml#IngaBegransningar">Inga begränsningar</ns4:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:useConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:useConstraints>
+              <ns0:otherConstraints>
+                <ns4:Anchor ns5:href="https://resources.geodata.se/codelist/metadata/anvandningsrestriktioner.xml#CC01.0">Creative commons  CC0 1.0 Universiell
+
+DU HAR TILLSTÅND ATT:
+Personen som associerat ett verk med detta dokument har dedikerat verket till public domain 
+genom att avsäga sig sina rättigheter till verket i hela världen enligt upphovsrättslagstiftningen, 
+inklusive alla relaterade och närstående rättigheter, så lågt lagen tillåter. 
+
+Du får kopiera, modifiera, distribuera och framföra verket, 
+även i kommersiellt syfte, 
+utan att fråga om lov. Se Annan information nedan. 
+
+Kortfattad beskrivning: https://creativecommons.org/publicdomain/zero/1.0/deed.sv
+Full licenstext: https://creativecommons.org/publicdomain/zero/1.0/legalcode.sv</ns4:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns3:serviceType>
+            <ns2:LocalName>download</ns2:LocalName>
+          </ns3:serviceType>
+          <ns3:extent>
+            <ns0:EX_Extent>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicDescription>
+                  <ns0:geographicIdentifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>Sverige</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:geographicIdentifier>
+                </ns0:EX_GeographicDescription>
+              </ns0:geographicElement>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicBoundingBox>
+                  <ns0:westBoundLongitude>
+                    <ns2:Decimal>11.15</ns2:Decimal>
+                  </ns0:westBoundLongitude>
+                  <ns0:eastBoundLongitude>
+                    <ns2:Decimal>26.64</ns2:Decimal>
+                  </ns0:eastBoundLongitude>
+                  <ns0:southBoundLatitude>
+                    <ns2:Decimal>55.03</ns2:Decimal>
+                  </ns0:southBoundLatitude>
+                  <ns0:northBoundLatitude>
+                    <ns2:Decimal>68.92</ns2:Decimal>
+                  </ns0:northBoundLatitude>
+                </ns0:EX_GeographicBoundingBox>
+              </ns0:geographicElement>
+            </ns0:EX_Extent>
+          </ns3:extent>
+          <ns3:couplingType ns2:nilReason="missing" />
+          <ns3:containsOperations ns2:nilReason="missing" />
+          <ns3:operatesOn uuidref="385662c2-091e-4483-98e3-5b117a3a6814" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=385662c2-091e-4483-98e3-5b117a3a6814&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="6d5a82fa-0009-4730-af64-b013fd1feb2b" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=6d5a82fa-0009-4730-af64-b013fd1feb2b&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="9b8f56df-c0c0-41c6-baea-04931a361b66" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=9b8f56df-c0c0-41c6-baea-04931a361b66&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="677eb273-4987-437f-b3a7-a8175be3f310" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=677eb273-4987-437f-b3a7-a8175be3f310&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="2e30c972-e082-4412-9373-f287cf6f4cb5" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=2e30c972-e082-4412-9373-f287cf6f4cb5&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="63186a74-90f2-412d-ae59-cd5d3c476a44" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=63186a74-90f2-412d-ae59-cd5d3c476a44&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="adfbacaa-f3f4-4c45-8fe1-e855df2e68bd" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=adfbacaa-f3f4-4c45-8fe1-e855df2e68bd&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="b67b2882-1a55-4643-8a11-bf05426673f4" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=b67b2882-1a55-4643-8a11-bf05426673f4&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="8e00a38f-03ea-4409-8d4b-fd4a687a2c87" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=8e00a38f-03ea-4409-8d4b-fd4a687a2c87&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="e929bec9-8709-4b7c-9cb1-c24fa2ed97d6" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=e929bec9-8709-4b7c-9cb1-c24fa2ed97d6&amp;outputSchema=csw:IsoRecord" />
+          <ns3:operatesOn uuidref="5fca4342-7a48-43bf-965a-056d0d1ee896" ns5:href="https://www.geodata.se/geodataportalen/srv/eng/csw-inspire?request=GetRecordById&amp;service=CSW&amp;version=2.0.2&amp;elementSetName=full&amp;id=5fca4342-7a48-43bf-965a-056d0d1ee896&amp;outputSchema=csw:IsoRecord" />
+        </ns3:SV_ServiceIdentification>
+      </ns0:identificationInfo>
+      <ns0:distributionInfo>
+        <ns0:MD_Distribution>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>WFS</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>2.0.0</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributor>
+            <ns0:MD_Distributor>
+              <ns0:distributorContact>
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo>
+                    <ns0:CI_Contact>
+                      <ns0:phone>
+                        <ns0:CI_Telephone>
+                          <ns0:voice ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:voice>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address>
+                        <ns0:CI_Address>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="distributor" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:distributorContact>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>WFS</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>2.0.0</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://stationsregister.miljodatasamverkan.se/geoserver/stationsregistret/wfs?</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Nedladdningstjänst WFS</ns2:CharacterString>
+                      </ns0:name>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://knowledge-base.inspire.ec.europa.eu/publications/inspire-data-specification-environmental-monitoring-facilities-technical-guidelines_en</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Länk till Technical Guidelines</ns2:CharacterString>
+                      </ns0:name>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+            </ns0:MD_Distributor>
+          </ns0:distributor>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://stationsregister.miljodatasamverkan.se/geoserver/stationsregistret/wfs?</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Nedladdningstjänst WFS</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://knowledge-base.inspire.ec.europa.eu/publications/inspire-data-specification-environmental-monitoring-facilities-technical-guidelines_en</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Länk till Technical Guidelines</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+        </ns0:MD_Distribution>
+      </ns0:distributionInfo>
+      <ns0:dataQualityInfo>
+        <ns0:DQ_DataQuality>
+          <ns0:scope>
+            <ns0:DQ_Scope>
+              <ns0:level>
+                <ns0:MD_ScopeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" codeListValue="service" />
+              </ns0:level>
+              <ns0:levelDescription>
+                <ns0:MD_ScopeDescription>
+                  <ns0:other>
+                    <ns2:CharacterString>Tjänst</ns2:CharacterString>
+                  </ns0:other>
+                </ns0:MD_ScopeDescription>
+              </ns0:levelDescription>
+            </ns0:DQ_Scope>
+          </ns0:scope>
+          <ns0:report>
+            <ns0:DQ_DomainConsistency>
+              <ns0:result>
+                <ns0:DQ_ConformanceResult>
+                  <ns0:specification>
+                    <ns0:CI_Citation>
+                      <ns0:title>
+                        <ns2:CharacterString>Kommissionens förordning (EG) nr 976/2009 av den 19 oktober 2009 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG med avseende på nättjänster</ns2:CharacterString>
+                      </ns0:title>
+                      <ns0:date>
+                        <ns0:CI_Date>
+                          <ns0:date>
+                            <ns2:Date>2009-10-20</ns2:Date>
+                          </ns0:date>
+                          <ns0:dateType>
+                            <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                          </ns0:dateType>
+                        </ns0:CI_Date>
+                      </ns0:date>
+                    </ns0:CI_Citation>
+                  </ns0:specification>
+                  <ns0:explanation>
+                    <ns2:CharacterString>Tjänsten fungerar enligt specifikationerna. Datamängden är inte harmoniserad än.</ns2:CharacterString>
+                  </ns0:explanation>
+                  <ns0:pass>
+                    <ns2:Boolean>true</ns2:Boolean>
+                  </ns0:pass>
+                </ns0:DQ_ConformanceResult>
+              </ns0:result>
+            </ns0:DQ_DomainConsistency>
+          </ns0:report>
+          <ns0:lineage>
+            <ns0:LI_Lineage>
+              <ns0:statement>
+                <ns2:CharacterString>Länkar som anges nedan är åtkomstpunkter till WMS eller WFS tjänster som kan användas från ett GIS program. Man kan också anropa en tjänst från en vanlig webbläsare genom att lägga till strängen "request=getcapabilities" i slutet. Detta ger inblick i vad tjänsten erbjuder men exponerar inte kartor.</ns2:CharacterString>
+              </ns0:statement>
+            </ns0:LI_Lineage>
+          </ns0:lineage>
+        </ns0:DQ_DataQuality>
+      </ns0:dataQualityInfo>
+    </ns0:MD_Metadata>
+    

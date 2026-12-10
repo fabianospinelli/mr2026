@@ -1,0 +1,770 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:MD_Metadata xmlns:ns0="http://www.isotc211.org/2005/gmd" xmlns:ns2="http://www.isotc211.org/2005/gco" xmlns:ns3="http://www.isotc211.org/2005/gmx" xmlns:ns4="http://www.w3.org/1999/xlink" xmlns:ns5="http://www.opengis.net/gml/3.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.isotc211.org/2005/gmd https://inspire.ec.europa.eu/draft-schemas/inspire-md-schemas-temp/apiso-inspire/apiso-inspire.xsd">
+      <ns0:fileIdentifier>
+        <ns2:CharacterString>d19a99c5-137f-4318-a9a0-55d7c4095ab3</ns2:CharacterString>
+      </ns0:fileIdentifier>
+      <ns0:language>
+        <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+      </ns0:language>
+      <ns0:characterSet>
+        <ns0:MD_CharacterSetCode codeListValue="utf8" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_CharacterSetCode" />
+      </ns0:characterSet>
+      <ns0:hierarchyLevel>
+        <ns0:MD_ScopeCode codeListValue="dataset" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" />
+      </ns0:hierarchyLevel>
+      <ns0:contact>
+        <ns0:CI_ResponsibleParty>
+          <ns0:individualName ns2:nilReason="missing">
+            <ns2:CharacterString />
+          </ns0:individualName>
+          <ns0:organisationName>
+            <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+          </ns0:organisationName>
+          <ns0:contactInfo>
+            <ns0:CI_Contact>
+              <ns0:phone>
+                <ns0:CI_Telephone>
+                  <ns0:voice ns2:nilReason="missing">
+                    <ns2:CharacterString />
+                  </ns0:voice>
+                </ns0:CI_Telephone>
+              </ns0:phone>
+              <ns0:address>
+                <ns0:CI_Address>
+                  <ns0:electronicMailAddress>
+                    <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                  </ns0:electronicMailAddress>
+                </ns0:CI_Address>
+              </ns0:address>
+            </ns0:CI_Contact>
+          </ns0:contactInfo>
+          <ns0:role>
+            <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+          </ns0:role>
+        </ns0:CI_ResponsibleParty>
+      </ns0:contact>
+      <ns0:dateStamp>
+        <ns2:DateTime>2026-05-06T09:35:21.45Z</ns2:DateTime>
+      </ns0:dateStamp>
+      <ns0:metadataStandardName>
+        <ns2:CharacterString>SS-EN ISO 19115:2005-geodata.se</ns2:CharacterString>
+      </ns0:metadataStandardName>
+      <ns0:metadataStandardVersion>
+        <ns2:CharacterString>4.0</ns2:CharacterString>
+      </ns0:metadataStandardVersion>
+      <ns0:spatialRepresentationInfo>
+        <ns0:MD_VectorSpatialRepresentation>
+          <ns0:geometricObjects>
+            <ns0:MD_GeometricObjects>
+              <ns0:geometricObjectType>
+                <ns0:MD_GeometricObjectTypeCode codeListValue="Surface" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_GeometricObjectTypeCode" />
+              </ns0:geometricObjectType>
+            </ns0:MD_GeometricObjects>
+          </ns0:geometricObjects>
+        </ns0:MD_VectorSpatialRepresentation>
+      </ns0:spatialRepresentationInfo>
+      <ns0:referenceSystemInfo>
+        <ns0:MD_ReferenceSystem>
+          <ns0:referenceSystemIdentifier>
+            <ns0:RS_Identifier>
+              <ns0:code>
+                <ns2:CharacterString>http://www.opengis.net/def/crs/EPSG/0/3006</ns2:CharacterString>
+              </ns0:code>
+            </ns0:RS_Identifier>
+          </ns0:referenceSystemIdentifier>
+        </ns0:MD_ReferenceSystem>
+      </ns0:referenceSystemInfo>
+      <ns0:identificationInfo>
+        <ns0:MD_DataIdentification>
+          <ns0:citation>
+            <ns0:CI_Citation>
+              <ns0:title>
+                <ns2:CharacterString>Arters utbredning, rapportering enligt art- och habitatdirektivet 2019</ns2:CharacterString>
+              </ns0:title>
+              <ns0:date>
+                <ns0:CI_Date>
+                  <ns0:date>
+                    <ns2:Date>2022-04-28</ns2:Date>
+                  </ns0:date>
+                  <ns0:dateType>
+                    <ns0:CI_DateTypeCode codeListValue="creation" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                  </ns0:dateType>
+                </ns0:CI_Date>
+              </ns0:date>
+              <ns0:identifier>
+                <ns0:MD_Identifier>
+                  <ns0:code>
+                    <ns2:CharacterString>33864a2b-c63e-435f-a30c-9134219be34c</ns2:CharacterString>
+                  </ns0:code>
+                </ns0:MD_Identifier>
+              </ns0:identifier>
+            </ns0:CI_Citation>
+          </ns0:citation>
+          <ns0:abstract>
+            <ns2:CharacterString>Species Distribution beskriver förekomsten av arter listade i habitatdirektivet (EEG 92/443 annex 2, 4 och 5). Förekomsten är representerad i ett rutnät om 10 X 10 km och datasetet motsvarar det som rapporteras enligt Artikel 17 i Art- och habitatdirektivet.
+
+Datamängder avser rapportering år 2019, observationsperioden är 2013-2018.</ns2:CharacterString>
+          </ns0:abstract>
+          <ns0:purpose ns2:nilReason="missing">
+            <ns2:CharacterString />
+          </ns0:purpose>
+          <ns0:status>
+            <ns0:MD_ProgressCode codeListValue="completed" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ProgressCode" />
+          </ns0:status>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="pointOfContact" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:pointOfContact>
+            <ns0:CI_ResponsibleParty>
+              <ns0:individualName ns2:nilReason="missing">
+                <ns2:CharacterString />
+              </ns0:individualName>
+              <ns0:organisationName>
+                <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+              </ns0:organisationName>
+              <ns0:contactInfo>
+                <ns0:CI_Contact>
+                  <ns0:phone>
+                    <ns0:CI_Telephone>
+                      <ns0:voice ns2:nilReason="missing">
+                        <ns2:CharacterString />
+                      </ns0:voice>
+                    </ns0:CI_Telephone>
+                  </ns0:phone>
+                  <ns0:address>
+                    <ns0:CI_Address>
+                      <ns0:electronicMailAddress>
+                        <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                      </ns0:electronicMailAddress>
+                    </ns0:CI_Address>
+                  </ns0:address>
+                </ns0:CI_Contact>
+              </ns0:contactInfo>
+              <ns0:role>
+                <ns0:CI_RoleCode codeListValue="owner" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+              </ns0:role>
+            </ns0:CI_ResponsibleParty>
+          </ns0:pointOfContact>
+          <ns0:resourceMaintenance>
+            <ns0:MD_MaintenanceInformation>
+              <ns0:maintenanceAndUpdateFrequency>
+                <ns0:MD_MaintenanceFrequencyCode codeListValue="notPlanned" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_MaintenanceFrequencyCode" />
+              </ns0:maintenanceAndUpdateFrequency>
+              <ns0:maintenanceNote>
+                <ns2:CharacterString>Datamängden kommer ej att uppdateras. Det kommer nya skikt efter nästa rapportering under artikel 17.</ns2:CharacterString>
+              </ns0:maintenanceNote>
+            </ns0:MD_MaintenanceInformation>
+          </ns0:resourceMaintenance>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://rdfdata.eionet.europa.eu/inspirethemes/themes/32">Arters utbredning</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://www.eionet.europa.eu/gemet/inspire_themes">GEMET - INSPIRE themes, version 1.0</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2008-06-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="https://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Värdefulla datamängder</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Öppna data</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Inspire</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>Initiativ</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2017-01-01</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns2:CharacterString>Directive 92/43/EEC</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Habitat types and species distribution and range (Habitats Directive)</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:keyword>
+                <ns2:CharacterString>Species distribution (Habitats Directive)</ns2:CharacterString>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns2:CharacterString>INSPIRE priority data set</ns2:CharacterString>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2018-04-04</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://data.europa.eu/bna/c_dd313021">Jordobservation och miljö</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://data.europa.eu/bna/asd487ae75">Kategori för värdefulla datamängder</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2023-09-27</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeListValue="publication" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" />
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:descriptiveKeywords>
+            <ns0:MD_Keywords>
+              <ns0:keyword>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope/national">Nationell</ns3:Anchor>
+              </ns0:keyword>
+              <ns0:thesaurusName>
+                <ns0:CI_Citation>
+                  <ns0:title>
+                    <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/SpatialScope">Spatial scope</ns3:Anchor>
+                  </ns0:title>
+                  <ns0:date>
+                    <ns0:CI_Date>
+                      <ns0:date>
+                        <ns2:Date>2019-05-22</ns2:Date>
+                      </ns0:date>
+                      <ns0:dateType>
+                        <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                      </ns0:dateType>
+                    </ns0:CI_Date>
+                  </ns0:date>
+                </ns0:CI_Citation>
+              </ns0:thesaurusName>
+            </ns0:MD_Keywords>
+          </ns0:descriptiveKeywords>
+          <ns0:resourceConstraints />
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/LimitationsOnPublicAccess/noLimitations">There are no limitations on public access to spatial data sets and services.</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply">Inga tillämpliga villkor. Inga begränsningar i åtkomst finns.</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:accessConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:accessConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="https://resources.geodata.se/codelist/metadata/atkomstrestriktioner.xml#IngaBegransningar">Inga begränsningar</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:resourceConstraints>
+            <ns0:MD_LegalConstraints>
+              <ns0:useConstraints>
+                <ns0:MD_RestrictionCode codeListValue="otherRestrictions" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_RestrictionCode" />
+              </ns0:useConstraints>
+              <ns0:otherConstraints>
+                <ns3:Anchor ns4:href="https://resources.geodata.se/codelist/metadata/anvandningsrestriktioner.xml#CC01.0">Creative commons  CC0 1.0 Universiell
+
+DU HAR TILLSTÅND ATT:
+Personen som associerat ett verk med detta dokument har dedikerat verket till public domain 
+genom att avsäga sig sina rättigheter till verket i hela världen enligt upphovsrättslagstiftningen, 
+inklusive alla relaterade och närstående rättigheter, så lågt lagen tillåter. 
+
+Du får kopiera, modifiera, distribuera och framföra verket, 
+även i kommersiellt syfte, 
+utan att fråga om lov. Se Annan information nedan. 
+
+Kortfattad beskrivning: https://creativecommons.org/publicdomain/zero/1.0/deed.sv
+Full licenstext: https://creativecommons.org/publicdomain/zero/1.0/legalcode.sv</ns3:Anchor>
+              </ns0:otherConstraints>
+            </ns0:MD_LegalConstraints>
+          </ns0:resourceConstraints>
+          <ns0:spatialRepresentationType>
+            <ns0:MD_SpatialRepresentationTypeCode codeListValue="vector" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_SpatialRepresentationTypeCode" />
+          </ns0:spatialRepresentationType>
+          <ns0:spatialResolution>
+            <ns0:MD_Resolution>
+              <ns0:distance>
+                <ns2:Distance uom="meter">10.00</ns2:Distance>
+              </ns0:distance>
+            </ns0:MD_Resolution>
+          </ns0:spatialResolution>
+          <ns0:language>
+            <ns0:LanguageCode codeList="http://www.loc.gov/standards/iso639-2/" codeListValue="swe" />
+          </ns0:language>
+          <ns0:topicCategory>
+            <ns0:MD_TopicCategoryCode>biota</ns0:MD_TopicCategoryCode>
+          </ns0:topicCategory>
+          <ns0:extent>
+            <ns0:EX_Extent>
+              <ns0:description>
+                <ns2:CharacterString>Sverige</ns2:CharacterString>
+              </ns0:description>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicDescription>
+                  <ns0:geographicIdentifier>
+                    <ns0:MD_Identifier>
+                      <ns0:code>
+                        <ns2:CharacterString>AdminOmråde:Land.Sverige</ns2:CharacterString>
+                      </ns0:code>
+                    </ns0:MD_Identifier>
+                  </ns0:geographicIdentifier>
+                </ns0:EX_GeographicDescription>
+              </ns0:geographicElement>
+              <ns0:geographicElement>
+                <ns0:EX_BoundingPolygon>
+                  <ns0:polygon>
+                    <ns5:Polygon ns5:id="GSE001">
+                      <ns5:exterior>
+                        <ns5:LinearRing>
+                          <ns5:posList srsDimension="2">18.1753 56.7007 18.1664 56.7007 18.0469 56.7116 18.0469 56.7116 18.0194 56.7169 17.9910 56.7223 17.9248 56.7400 17.9173 56.7433 17.8834 56.7582 17.8383 56.7864 17.8355 56.7881 17.8338 56.7895 17.8077 56.8108 17.7961 56.8232 17.7894 56.8314 17.7832 56.8393 17.7759 56.8511 17.7728 56.8559 17.7709 56.8602 17.7651 56.8730 17.7626 56.8823 17.7604 56.8905 17.7583 56.9039 17.7583 56.9039 17.7583 56.9311 17.7583 56.9311 17.7601 56.9417 17.7606 56.9447 17.7737 57.0010 17.7854 57.0507 17.7663 57.1093 17.7458 57.1170 17.7363 57.1205 17.7252 57.1255 17.7086 57.1331 17.6833 57.1472 17.6605 57.1626 17.6529 57.1689 17.6408 57.1790 17.6240 57.1965 17.6216 57.1998 17.6105 57.2148 17.5995 57.2336 17.5921 57.2530 17.5921 57.2530 17.5881 57.2727 17.5878 57.2924 17.5894 57.3018 17.5911 57.3121 17.5947 57.3223 17.5981 57.3316 17.6063 57.3492 17.6115 57.3573 17.6175 57.3664 17.6289 57.3799 17.6315 57.3829 17.6343 57.3856 17.6482 57.3987 17.6676 57.4136 17.6894 57.4274 17.7135 57.4402 17.7149 57.4452 17.7160 57.4497 17.7147 57.4666 17.7154 57.4774 17.7158 57.4835 17.7188 57.4985 17.7228 57.5100 17.7240 57.5133 17.7261 57.5177 17.7311 57.5278 17.7315 57.5327 17.7322 57.5433 17.7336 57.5502 17.7354 57.5588 17.7383 57.5669 17.7408 57.5740 17.7457 57.5842 17.7499 57.5931 17.7569 57.6036 17.7623 57.6116 17.7781 57.6294 17.8016 57.6499 17.8098 57.6566 17.8247 57.6700 17.8412 57.6827 17.8597 57.6948 17.8775 57.7078 17.8805 57.7100 17.9014 57.7226 17.9040 57.7242 17.9298 57.7370 17.9339 57.7391 17.9521 57.7485 18.0327 57.8007 18.0452 57.8140 18.0463 57.8150 18.0597 57.8268 18.0788 57.8558 18.0931 57.8729 18.1016 57.8823 18.1123 57.8958 18.1138 57.8974 18.1251 57.9089 18.1559 57.9351 18.1743 57.9478 18.1946 57.9597 18.2187 57.9723 18.2426 57.9827 18.2448 57.9837 18.2612 57.9897 18.2726 57.9938 18.3261 58.0091 18.3261 58.0091 18.3261 58.0091 18.3683 58.0354 18.3954 58.0488 18.4003 58.0508 18.4248 58.0607 18.4499 58.0737 18.4771 58.0854 18.5062 58.0958 18.5372 58.1046 18.5372 58.1046 18.5939 58.1171 18.6189 58.1215 18.6189 58.1215 18.7399 58.1399 18.9872 58.1772 18.9750 58.1825 18.9587 58.1895 18.9473 58.1955 18.9325 58.2032 18.9090 58.2182 18.9040 58.2221 18.8883 58.2343 18.8762 58.2460 18.8706 58.2514 18.8563 58.2693 18.8408 58.2968 18.8403 58.2974 18.8381 58.3003 18.8228 58.3173 18.8142 58.3294 18.8102 58.3349 18.8010 58.3531 18.7949 58.3717 18.7923 58.3905 18.7928 58.4028 18.7931 58.4093 18.7971 58.4280 18.7977 58.4296 18.8046 58.4464 18.8103 58.4560 18.8154 58.4644 18.8293 58.4818 18.8320 58.4844 18.8463 58.4984 18.8664 58.5140 18.8829 58.5247 18.8890 58.5286 18.8951 58.5318 18.9143 58.5421 18.9302 58.5490 18.9419 58.5541 18.9716 58.5649 18.9716 58.5649 19.0092 58.5756 19.0443 58.5835 19.0805 58.5896 19.1178 58.5937 19.1557 58.5959 19.2039 58.5966 19.2039 58.5966 19.2039 58.5966 19.2455 58.5946 19.3848 58.5756 19.4116 58.5720 19.4611 58.5604 19.4611 58.5604 19.4753 58.5562 19.4869 58.5527 19.5007 58.5479 19.5115 58.5441 19.5346 58.5344 19.5362 58.5337 19.5746 58.5164 19.6005 58.5035 19.6107 58.4974 19.6241 58.4893 19.6450 58.4740 19.6620 58.4588 19.6630 58.4578 19.6740 58.4454 19.6780 58.4408 19.6782 58.4405 19.6899 58.4232 19.6986 58.4050 19.7012 58.3959 19.7039 58.3864 19.7051 58.3753 19.7059 58.3677 19.7050 58.3552 19.7046 58.3490 19.7037 58.3455 19.7000 58.3304 19.6934 58.3154 19.6919 58.3121 19.6808 58.2943 19.6723 58.2841 19.6665 58.2772 19.6537 58.2650 19.6492 58.2608 19.6291 58.2453 19.5968 58.2226 19.5853 58.2153 19.5764 58.2096 19.5732 58.2079 19.5540 58.1975 19.5847 58.1865 19.6058 58.1772 19.6131 58.1740 19.6257 58.1672 19.6390 58.1601 19.6622 58.1449 19.6779 58.1323 19.6825 58.1286 19.6966 58.1143 19.6996 58.1113 19.7048 58.1045 19.7134 58.0932 19.7193 58.0826 19.7238 58.0744 19.7307 58.0552 19.7318 58.0490 19.7341 58.0358 19.7337 58.0162 19.7351 58.0027 19.7354 57.9994 19.7349 57.9910 19.7344 57.9825 19.7334 57.9775 19.7308 57.9658 19.7245 57.9492 19.7227 57.9396 19.7210 57.9301 19.7141 57.9116 19.7140 57.9113 19.7036 57.8930 19.6901 57.8753 19.6734 57.8583 19.6704 57.8558 19.6538 57.8423 19.4255 57.6730 19.3030 57.5766 19.3498 57.5150 19.3754 57.4399 19.3544 57.3589 19.1140 57.1919 18.9930 57.1050 18.8663 57.0088 18.7201 56.8970 18.7133 56.8870 18.7092 56.8809 18.7028 56.8736 18.6958 56.8654 18.6800 56.8506 18.6793 56.8501 18.6620 56.8366 18.6418 56.8235 18.6220 56.8126 18.6197 56.8114 18.5958 56.8003 18.5881 56.7957 18.5869 56.7950 18.5284 56.7710 18.5284 56.7710 18.4467 56.7427 18.4240 56.7373 18.4054 56.7328 18.3855 56.7293 18.3713 56.7267 18.3504 56.7209 18.3227 56.7131 18.2869 56.7069 18.2726 56.7044 18.2141 56.7007 18.1753 56.7007</ns5:posList>
+                        </ns5:LinearRing>
+                      </ns5:exterior>
+                    </ns5:Polygon>
+                  </ns0:polygon>
+                </ns0:EX_BoundingPolygon>
+              </ns0:geographicElement>
+              <ns0:geographicElement>
+                <ns0:EX_GeographicBoundingBox>
+                  <ns0:westBoundLongitude>
+                    <ns2:Decimal>10.59</ns2:Decimal>
+                  </ns0:westBoundLongitude>
+                  <ns0:eastBoundLongitude>
+                    <ns2:Decimal>24.18</ns2:Decimal>
+                  </ns0:eastBoundLongitude>
+                  <ns0:southBoundLatitude>
+                    <ns2:Decimal>55.14</ns2:Decimal>
+                  </ns0:southBoundLatitude>
+                  <ns0:northBoundLatitude>
+                    <ns2:Decimal>69.06</ns2:Decimal>
+                  </ns0:northBoundLatitude>
+                </ns0:EX_GeographicBoundingBox>
+              </ns0:geographicElement>
+            </ns0:EX_Extent>
+          </ns0:extent>
+        </ns0:MD_DataIdentification>
+      </ns0:identificationInfo>
+      <ns0:distributionInfo>
+        <ns0:MD_Distribution>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>WMS</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>1.3.0</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>WFS</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>2.0.0</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>html</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>4.0</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributionFormat>
+            <ns0:MD_Format>
+              <ns0:name>
+                <ns2:CharacterString>GML</ns2:CharacterString>
+              </ns0:name>
+              <ns0:version>
+                <ns2:CharacterString>2.0</ns2:CharacterString>
+              </ns0:version>
+            </ns0:MD_Format>
+          </ns0:distributionFormat>
+          <ns0:distributor>
+            <ns0:MD_Distributor>
+              <ns0:distributorContact>
+                <ns0:CI_ResponsibleParty>
+                  <ns0:individualName>
+                    <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                  </ns0:individualName>
+                  <ns0:organisationName>
+                    <ns2:CharacterString>Naturvårdsverket</ns2:CharacterString>
+                  </ns0:organisationName>
+                  <ns0:contactInfo>
+                    <ns0:CI_Contact>
+                      <ns0:phone>
+                        <ns0:CI_Telephone>
+                          <ns0:voice ns2:nilReason="missing">
+                            <ns2:CharacterString />
+                          </ns0:voice>
+                        </ns0:CI_Telephone>
+                      </ns0:phone>
+                      <ns0:address>
+                        <ns0:CI_Address>
+                          <ns0:electronicMailAddress>
+                            <ns2:CharacterString>data@naturvardsverket.se</ns2:CharacterString>
+                          </ns0:electronicMailAddress>
+                        </ns0:CI_Address>
+                      </ns0:address>
+                      <ns0:onlineResource>
+                        <ns0:CI_OnlineResource>
+                          <ns0:linkage>
+                            <ns0:URL>https://www.naturvardsverket.se/</ns0:URL>
+                          </ns0:linkage>
+                        </ns0:CI_OnlineResource>
+                      </ns0:onlineResource>
+                    </ns0:CI_Contact>
+                  </ns0:contactInfo>
+                  <ns0:role>
+                    <ns0:CI_RoleCode codeListValue="distributor" codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_RoleCode" />
+                  </ns0:role>
+                </ns0:CI_ResponsibleParty>
+              </ns0:distributorContact>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>WMS</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>1.3.0</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>WFS</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>2.0.0</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>html</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>4.0</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorFormat>
+                <ns0:MD_Format>
+                  <ns0:name>
+                    <ns2:CharacterString>GML</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:version>
+                    <ns2:CharacterString>2.0</ns2:CharacterString>
+                  </ns0:version>
+                </ns0:MD_Format>
+              </ns0:distributorFormat>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://www.naturvardsverket.se/Stod-i-miljoarbetet/Rattsinformation/Direktiv/EU-register---forfattningar-inom-miljobalkens-omrade/Art--och-habitatdirektivet/</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Naturvårdsverkets webbsida</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>[FORMAT]=html</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://geodata.naturvardsverket.se/inspire/sd-arter/ows?layers=SD.ArtersUtbredning.2019</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Visningstjänst WMS</ns2:CharacterString>
+                      </ns0:name>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://geodata.naturvardsverket.se/geoserver/ARTER/wfs?request=getcapabilities</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Nedladdningstjänst WFS</ns2:CharacterString>
+                      </ns0:name>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://geodata.naturvardsverket.se/atom/inspire/sd/SE_SD_ARTER_serviceFeed.xml</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>ATOM-flöde för nedladdning av data</ns2:CharacterString>
+                      </ns0:name>
+                      <ns0:description>
+                        <ns2:CharacterString>Naturvårdsverkets ATOM nedladdningstjänst för geodata om fågel direktivet, samt art- och habitat direktivet</ns2:CharacterString>
+                      </ns0:description>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+              <ns0:distributorTransferOptions>
+                <ns0:MD_DigitalTransferOptions>
+                  <ns0:onLine>
+                    <ns0:CI_OnlineResource>
+                      <ns0:linkage>
+                        <ns0:URL>https://knowledge-base.inspire.ec.europa.eu/publications/inspire-data-specification-species-distribution-technical-guidelines_en</ns0:URL>
+                      </ns0:linkage>
+                      <ns0:protocol>
+                        <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                      </ns0:protocol>
+                      <ns0:name>
+                        <ns2:CharacterString>Länk till Technical Guidelines</ns2:CharacterString>
+                      </ns0:name>
+                    </ns0:CI_OnlineResource>
+                  </ns0:onLine>
+                </ns0:MD_DigitalTransferOptions>
+              </ns0:distributorTransferOptions>
+            </ns0:MD_Distributor>
+          </ns0:distributor>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://www.naturvardsverket.se/Stod-i-miljoarbetet/Rattsinformation/Direktiv/EU-register---forfattningar-inom-miljobalkens-omrade/Art--och-habitatdirektivet/</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Naturvårdsverkets webbsida</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>[FORMAT]=html</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://geodata.naturvardsverket.se/inspire/sd-arter/ows?layers=SD.ArtersUtbredning.2019</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WMS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Visningstjänst WMS</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://geodata.naturvardsverket.se/geoserver/ARTER/wfs?request=getcapabilities</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:OGC:WFS</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Nedladdningstjänst WFS</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://geodata.naturvardsverket.se/atom/inspire/sd/SE_SD_ARTER_serviceFeed.xml</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Nedladdning:Atom</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>ATOM-flöde för nedladdning av data</ns2:CharacterString>
+                  </ns0:name>
+                  <ns0:description>
+                    <ns2:CharacterString>Naturvårdsverkets ATOM nedladdningstjänst för geodata om fågel direktivet, samt art- och habitat direktivet</ns2:CharacterString>
+                  </ns0:description>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+          <ns0:transferOptions>
+            <ns0:MD_DigitalTransferOptions>
+              <ns0:onLine>
+                <ns0:CI_OnlineResource>
+                  <ns0:linkage>
+                    <ns0:URL>https://knowledge-base.inspire.ec.europa.eu/publications/inspire-data-specification-species-distribution-technical-guidelines_en</ns0:URL>
+                  </ns0:linkage>
+                  <ns0:protocol>
+                    <ns2:CharacterString>HTTP:Information</ns2:CharacterString>
+                  </ns0:protocol>
+                  <ns0:name>
+                    <ns2:CharacterString>Länk till Technical Guidelines</ns2:CharacterString>
+                  </ns0:name>
+                </ns0:CI_OnlineResource>
+              </ns0:onLine>
+            </ns0:MD_DigitalTransferOptions>
+          </ns0:transferOptions>
+        </ns0:MD_Distribution>
+      </ns0:distributionInfo>
+      <ns0:dataQualityInfo>
+        <ns0:DQ_DataQuality>
+          <ns0:scope>
+            <ns0:DQ_Scope>
+              <ns0:level>
+                <ns0:MD_ScopeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#MD_ScopeCode" codeListValue="dataset" />
+              </ns0:level>
+            </ns0:DQ_Scope>
+          </ns0:scope>
+          <ns0:report>
+            <ns0:DQ_DomainConsistency>
+              <ns0:result>
+                <ns0:DQ_ConformanceResult>
+                  <ns0:specification>
+                    <ns0:CI_Citation>
+                      <ns0:title>
+                        <ns2:CharacterString>KOMMISSIONENS FÖRORDNING (EU) nr 1089/2010 av den 23 november 2010 om genomförande av Europaparlamentets och rådets direktiv 2007/2/EG vad gäller interoperabilitet för rumsliga datamängder och datatjänster</ns2:CharacterString>
+                      </ns0:title>
+                      <ns0:date>
+                        <ns0:CI_Date>
+                          <ns0:date>
+                            <ns2:Date>2010-12-08</ns2:Date>
+                          </ns0:date>
+                          <ns0:dateType>
+                            <ns0:CI_DateTypeCode codeList="http://standards.iso.org/iso/19139/resources/gmxCodelists.xml#CI_DateTypeCode" codeListValue="publication">publication</ns0:CI_DateTypeCode>
+                          </ns0:dateType>
+                        </ns0:CI_Date>
+                      </ns0:date>
+                    </ns0:CI_Citation>
+                  </ns0:specification>
+                  <ns0:explanation>
+                    <ns2:CharacterString>Test har ännu inte genomförts.</ns2:CharacterString>
+                  </ns0:explanation>
+                  <ns0:pass>
+                    <ns2:Boolean>true</ns2:Boolean>
+                  </ns0:pass>
+                </ns0:DQ_ConformanceResult>
+              </ns0:result>
+            </ns0:DQ_DomainConsistency>
+          </ns0:report>
+          <ns0:lineage>
+            <ns0:LI_Lineage>
+              <ns0:statement>
+                <ns2:CharacterString>Data framställs genom att man antingen bedömer att arten finns i en speciell ruta i ett 10 X 10 km rutskikt över Sverige eller genom att koppla arten  till rutorna i skiktet genom s.k. Overlay med de faktiska observationspunkterna.</ns2:CharacterString>
+              </ns0:statement>
+            </ns0:LI_Lineage>
+          </ns0:lineage>
+        </ns0:DQ_DataQuality>
+      </ns0:dataQualityInfo>
+    </ns0:MD_Metadata>
+    
