@@ -79,8 +79,17 @@ from lxml import etree
 # Configuration
 # ---------------------------------------------------------------------------
 
+# Optional flag: --fresh ignores any previous partial results and starts over.
+FORCE_FRESH = '--fresh' in sys.argv[1:]
+_args = [a for a in sys.argv[1:] if a != '--fresh']
+
 # Input folder holding the ISO 19139 XML records (recursively scanned).
-metadata_dir = sys.argv[1] if len(sys.argv) > 1 else 'metadata'
+metadata_dir = _args[0] if len(_args) > 0 else 'metadata'
+
+# Marker file created when a run completes. If it exists at startup, the
+# previous run was complete, so a new run starts from scratch; if it does not
+# exist, the previous run was interrupted and the partial results are reused.
+complete_marker = '.accessibility_complete'
 
 # Output folders / files (kept consistent with the existing pipeline).
 view_dir = 'view'
@@ -98,7 +107,7 @@ download_failed_log = os.path.join(download_dir, 'Download_metadata_failed_reque
 summary_csv = 'summary.csv'
 
 # Excel file receiving the percentages, and the cells to fill.
-summary_xlsx = sys.argv[2] if len(sys.argv) > 2 else 'summary.xlsx'
+summary_xlsx = _args[1] if len(_args) > 1 else 'summary.xlsx'
 CELL_BOTH = 'B24'      # valid view AND download / total metadata records
 CELL_VIEW = 'B25'      # valid view / UUIDs processed in the view check
 CELL_DOWNLOAD = 'B26'  # valid download / UUIDs processed in the download check
@@ -221,7 +230,34 @@ def write_extracted_csv(path, rows):
             writer.writerow({'uuid': uuid, 'data': url})
 
 
-def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuses):
+RESULT_FIELDS = ['uuid', 'url', 'url_status', 'timestamp']
+
+
+def load_previous_results(results_csv):
+    """Read a (possibly partial) results CSV from an interrupted run.
+
+    Returns (done_pairs, successful_uuids) where done_pairs is the set of
+    (uuid, url) already checked and successful_uuids the UUIDs that already
+    have a reachable URL. Malformed rows (e.g. a line truncated by a crash)
+    are ignored, so those URLs are simply checked again.
+    """
+    done_pairs = set()
+    successful_uuids = set()
+    if not os.path.isfile(results_csv):
+        return done_pairs, successful_uuids
+
+    with open(results_csv, mode='r', newline='', encoding='utf-8') as infile:
+        for row in csv.DictReader(infile):
+            uuid, url, status = row.get('uuid'), row.get('url'), row.get('url_status')
+            if not uuid or not url or status not in ('0', '1') or not row.get('timestamp'):
+                continue
+            done_pairs.add((uuid, url))
+            if status == '1':
+                successful_uuids.add(uuid)
+    return done_pairs, successful_uuids
+
+
+def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuses, resume=True):
     """Run the reachability check over extracted (uuid, url) rows.
 
     Reproduces the behaviour of view_url.py / download_url.py:
@@ -229,17 +265,39 @@ def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuse
         of that UUID are skipped.
     Writes the per-URL results CSV and the failed-requests log.
     Returns the set of UUIDs that have at least one reachable URL.
+
+    When resume is True and a results CSV from an interrupted run exists, the
+    URLs already checked are not requested again and new results are appended.
     """
-    successful_uuids = set()
     all_uuids = set()
 
-    with open(results_csv, mode='w', newline='', encoding='utf-8') as outfile, \
-            open(failed_log, mode='w', newline='', encoding='utf-8') as log_file:
+    done_pairs, successful_uuids = (
+        load_previous_results(results_csv) if resume else (set(), set())
+    )
+    resuming = bool(done_pairs)
+    if resuming:
+        print(f"Resuming: {len(done_pairs)} URL(s) already checked in {results_csv}, skipping them.")
 
-        writer = csv.DictWriter(
-            outfile, fieldnames=['uuid', 'url', 'url_status', 'timestamp']
-        )
-        writer.writeheader()
+    # Rewrite the results file keeping only valid rows (drops a truncated last
+    # line), then continue in append mode. Fresh runs start with a new file.
+    if resuming:
+        with open(results_csv, mode='r', newline='', encoding='utf-8') as infile:
+            kept = [r for r in csv.DictReader(infile)
+                    if r.get('uuid') and r.get('url') and r.get('url_status') in ('0', '1')
+                    and r.get('timestamp')]
+        with open(results_csv, mode='w', newline='', encoding='utf-8') as outfile:
+            w = csv.DictWriter(outfile, fieldnames=RESULT_FIELDS)
+            w.writeheader()
+            w.writerows({k: r[k] for k in RESULT_FIELDS} for r in kept)
+
+    file_mode = 'a' if resuming else 'w'
+
+    with open(results_csv, mode=file_mode, newline='', encoding='utf-8') as outfile, \
+            open(failed_log, mode=file_mode, newline='', encoding='utf-8') as log_file:
+
+        writer = csv.DictWriter(outfile, fieldnames=RESULT_FIELDS)
+        if not resuming:
+            writer.writeheader()
 
         total_urls = len(rows)
         for index, (uuid, url) in enumerate(rows, start=1):
@@ -247,6 +305,10 @@ def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuse
 
             # Progress indicator: how many URLs have been processed so far.
             progress = f"[{index}/{total_urls}]"
+
+            # Already checked in a previous (interrupted) run.
+            if (uuid, url) in done_pairs:
+                continue
 
             # Skip further URLs for a UUID that already has a success.
             if uuid in successful_uuids:
@@ -262,6 +324,7 @@ def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuse
                 log_file.write(
                     f"{timestamp}: UUID {uuid}: URL {url} failed - {error_message}\n"
                 )
+                log_file.flush()
 
             writer.writerow({
                 'uuid': uuid,
@@ -269,6 +332,8 @@ def check_extracted(rows, results_csv, failed_log, timeout, get_fallback_statuse
                 'url_status': int(url_status),
                 'timestamp': timestamp,
             })
+            # Flush every result to disk so an interruption loses nothing.
+            outfile.flush()
 
             print(
                 f"{progress} {timestamp}: UUID {uuid}: URL {url} "
@@ -395,6 +460,17 @@ def main():
     os.makedirs(view_dir, exist_ok=True)
     os.makedirs(download_dir, exist_ok=True)
 
+    # Decide between resuming an interrupted run and starting over.
+    if os.path.exists(complete_marker):
+        os.remove(complete_marker)  # previous run finished: start a new one
+        resume = False
+    else:
+        resume = not FORCE_FRESH
+    if FORCE_FRESH:
+        print("--fresh requested: previous partial results ignored.")
+    elif resume and (os.path.isfile(view_results_csv) or os.path.isfile(download_results_csv)):
+        print("Previous interrupted run detected: resuming from saved results.")
+
     # Step 1 - extract URLs from every XML record.
     view_rows = []       # list of (uuid, url)
     download_rows = []    # list of (uuid, url)
@@ -435,7 +511,7 @@ def main():
     print("Checking view service URLs...")
     valid_view_uuids, all_view_uuids = check_extracted(
         view_rows, view_results_csv, view_failed_log,
-        timeout=view_timeout, get_fallback_statuses=None,
+        timeout=view_timeout, get_fallback_statuses=None, resume=resume,
     )
     write_summary(valid_view_uuids, set(), phase='after view check')
     update_summary_xlsx(CELL_VIEW, percentage(len(valid_view_uuids), len(all_view_uuids)))
@@ -445,7 +521,7 @@ def main():
     print("\nChecking download service URLs...")
     valid_download_uuids, all_download_uuids = check_extracted(
         download_rows, download_results_csv, download_failed_log,
-        timeout=download_timeout, get_fallback_statuses={405, 501},
+        timeout=download_timeout, get_fallback_statuses={405, 501}, resume=resume,
     )
     write_summary(valid_view_uuids, valid_download_uuids, phase='after download check')
     update_summary_xlsx(
@@ -461,6 +537,10 @@ def main():
         f"metadata = {both_pct}%"
     )
     update_summary_xlsx(CELL_BOTH, both_pct)
+
+    # Mark the run as complete: the next run will start from scratch.
+    with open(complete_marker, 'w', encoding='utf-8') as marker:
+        marker.write(datetime.now().isoformat())
 
 
 if __name__ == '__main__':
