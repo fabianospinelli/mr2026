@@ -15,6 +15,8 @@ other scripts:
     #NUM_SERIES#            records with scope code "series"  (counted in metadata/)
     #NUM_SERVICES#          records with scope code "service" (counted in metadata/)
     #DSi_1_1# ... #DSi_1_5# indicators DSi1.1 - DSi1.5        (summary.xlsx B7 - B11)
+    #COUNTRY_EXCEL#         name of the workbook saved by save_summary.py, used
+                            by the Download button (#COUNTRY_EXCEL#.xlsx -> IT.xlsx)
 
 The stars of the DSi2, NSi2 and NSi4 indicators are also set, from the
 percentage of each indicator (summary.xlsx B18 - B21 for DSi2, DSi2.1, DSi2.2,
@@ -54,6 +56,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import quote
 
 from country_flags import builtin_flag_svg, country_info
 from display_results import read_cells
@@ -129,6 +132,15 @@ NS = {"gmd": GMD_NAMESPACE}
 
 # Characters that cannot be used in a file name.
 UNSAFE_CHARACTERS = re.compile(r'[<>:"/\\|?*\s]')
+
+# Link of the "Download" button: #COUNTRY_EXCEL#.xlsx -> IT.xlsx.
+EXCEL_PLACEHOLDER = "#COUNTRY_EXCEL#"
+
+# Fallback for a template without the placeholder: the .xlsx link that
+# wraps the button with id=downloadReport (e.g. <a href="AT.xlsx">).
+EXCEL_LINK_RE = re.compile(
+    r'(<a\s+href=")[^"/]*(\.xlsx"\s*>\s*<button\b[^>]*\bid=downloadReport\b)'
+)
 
 # Optional exact flags: flags/<key>.svg replaces the built-in drawing.
 FLAGS_DIR = Path("flags")
@@ -213,6 +225,46 @@ def cell_text(cells, cell):
     value = str(value).strip()
 
     return value or None
+
+
+# ============================================================
+# EXCEL LINK
+# ============================================================
+
+def excel_file_name(country):
+    """
+    Name of the workbook written by save_summary.py for the country,
+    without extension. The same rule is used, so the link always points
+    to the file that save_summary.py creates (IT -> IT.xlsx).
+    """
+
+    return UNSAFE_CHARACTERS.sub("_", country)
+
+
+def set_excel_link(content, country):
+    """
+    Point the "Download" button to <COUNTRY>.xlsx.
+
+    The placeholder #COUNTRY_EXCEL# is replaced with the code. When the
+    template has no placeholder (older version with a fixed name such as
+    href="AT.xlsx"), the .xlsx link of the Download button is replaced.
+    Return (content, how), how is None when nothing was changed.
+    """
+
+    # The code is used in a URL: percent-encode anything unusual.
+    name = quote(excel_file_name(country))
+
+    if EXCEL_PLACEHOLDER in content:
+
+        return content.replace(EXCEL_PLACEHOLDER, name), "placeholder"
+
+    content, count = EXCEL_LINK_RE.subn(
+        lambda match: match.group(1) + name + match.group(2),
+        content,
+        count=1,
+    )
+
+    return content, ("download button" if count else None)
 
 
 # ============================================================
@@ -581,6 +633,15 @@ def main():
 
     content, stars_shown = set_stars(content, cells)
 
+    content, excel_how = set_excel_link(content, country)
+
+    if excel_how is None:
+
+        print(
+            f"WARNING: {EXCEL_PLACEHOLDER} (or the link of the Download button) "
+            f"not found in {TEMPLATE_FILE}: Excel link not changed."
+        )
+
     svg, flag_source = flag_svg(flag_key)
 
     if svg is None:
@@ -622,6 +683,13 @@ def main():
     # --------------------------------------------------------
 
     print(f"Dashboard of {country} saved to: {target}")
+
+    if excel_how:
+
+        print(
+            f"  {'Download link':<24} = {excel_file_name(country)}.xlsx "
+            f"({excel_how})"
+        )
 
     if svg is not None and flag_source:
 

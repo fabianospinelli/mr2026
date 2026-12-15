@@ -318,6 +318,7 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 | `#NUM_SERIES#` | Records with scope code `series` | counted in `metadata/` |
 | `#NUM_SERVICES#` | Records with scope code `service` | counted in `metadata/` |
 | `#DSi_1_1#` – `#DSi_1_5#` | Indicators DSi1.1 – DSi1.5 | `summary.xlsx` B7 – B11 |
+| `#COUNTRY_EXCEL#` | Name of the workbook of the country, used by the Download button (`#COUNTRY_EXCEL#.xlsx` → `IT.xlsx`) | same name as the file created by `save_summary.py` |
 | Stars of DSi2 – DSi2.3 | Number of full and empty stars (see below) | `summary.xlsx` B18 – B21 |
 | Stars of NSi2 – NSi2.2 | Number of full and empty stars (see below) | `summary.xlsx` B24 – B26 |
 | Stars of NSi4 – NSi4.4 | Number of full and empty stars (see below) | `summary.xlsx` B29 – B33 |
