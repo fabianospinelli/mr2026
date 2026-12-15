@@ -325,16 +325,38 @@ def set_stars(content, cells):
             # The template shows an indicator without data as plain text
             # (<span ... X_rating>Not available</span>, e.g. NSi4.4), with
             # no stars: build the same markup used by the other indicators.
+            #
+            # A <div> is not allowed inside a <p>: the browser moves it out
+            # of the paragraph (and out of the "h5" span, so the stars get
+            # smaller and lower). The template fixes this at load time with
+            # a small script that puts back every element carrying
+            # data-sf-nesting-track-id inside the element whose id is its
+            # parent id ("a.b.c" goes into "a.b"). The same ids, and the
+            # empty <p></p> that follows the other indicators, are added
+            # here so that this indicator ends up with the same structure.
+            track_id = f"dashboard_{name}"
+
+            # Same line ending as the template (CRLF or LF).
+            newline = "\r\n" if "\r\n" in content else "\n"
+
             plain = re.compile(
-                r'(<span class="[^"]*\b' + name + r'_rating"[^>]*>)[^<]*(</span>)'
+                r'(<p class=text-center)(>\s*'
+                r'<span class="[^"]*\b' + name + r'\b[^"]*\bd-none[^"]*">[^<]*</span>\s*'
+                r'<span class="[^"]*\b' + name + r'_rating")([^>]*>)[^<]*</span>'
+                r'(\s*</p>)'
             )
 
             content, count = plain.subn(
                 lambda match: (
                     match.group(1)
+                    + f" data-sf-nesting-track-id={track_id}"
+                    + match.group(2)
+                    + f" data-sf-nesting-track-id={track_id}.2"
+                    + match.group(3)
                     + '<div title data-toggle=tooltip data-placement=top '
-                    + 'data-original-title=' + html.escape(label, quote=True) + '>'
-                    + star_icons + '</div>' + match.group(2)
+                    + 'data-original-title=' + html.escape(label, quote=True)
+                    + f" data-sf-nesting-track-id={track_id}.2.1>"
+                    + star_icons + '</div></span></p>' + newline + ' <p></p>'
                 ),
                 content,
                 count=1,
