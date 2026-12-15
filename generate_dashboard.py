@@ -7,7 +7,8 @@ created with the name <COUNTRY>.html (for example IT.html after the harvest
 of Italy) and its placeholders are replaced with the values computed by the
 other scripts:
 
-    #COUNTRY_NAME#          country of the harvest (code of countries_config.csv)
+    #COUNTRY_NAME#          full name of the country of the harvest (from the
+                            code of countries_config.csv, see country_flags.py)
     #COUNTRY_ENDPOINT#      endpoint URL                      (summary.xlsx B1)
     #COUNTRY_DATE_HARVEST#  date/time of the harvest          (summary.xlsx B2)
     #NUM_DATASET#           records with scope code "dataset" (counted in metadata/)
@@ -32,6 +33,10 @@ The percentage shown in the tooltip of the stars (and in the hidden value
 next to them) is updated too. The full and the empty star are the SVGs
 already present in the template.
 
+The flag next to the country name is replaced with the flag of the country
+(see country_flags.py). Only the image changes: the <img> keeps its CSS class
+(country-icon-md), so the flag has the same size as in the template.
+
 The template is never modified. Only the Python standard library is used.
 
 It has to run after the indicator scripts (1_ ... 5_), because the DSi values
@@ -42,6 +47,7 @@ Usage:
     python generate_dashboard.py
 """
 
+import base64
 import html
 import json
 import re
@@ -49,6 +55,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from country_flags import builtin_flag_svg, country_info
 from display_results import read_cells
 
 
@@ -122,6 +129,14 @@ NS = {"gmd": GMD_NAMESPACE}
 
 # Characters that cannot be used in a file name.
 UNSAFE_CHARACTERS = re.compile(r'[<>:"/\\|?*\s]')
+
+# Optional exact flags: flags/<key>.svg replaces the built-in drawing.
+FLAGS_DIR = Path("flags")
+
+# Flag image of the template: <span id=country-flag><img src="data:..." ...>
+FLAG_IMG_RE = re.compile(
+    r'(<span id=country-flag>\s*<img\b[^>]*?\bsrc=")[^"]*(")([^>]*>)'
+)
 
 
 # ============================================================
@@ -198,6 +213,67 @@ def cell_text(cells, cell):
     value = str(value).strip()
 
     return value or None
+
+
+# ============================================================
+# FLAG
+# ============================================================
+
+def flag_svg(key):
+    """
+    SVG of the flag: flags/<key>.svg when it exists, otherwise the
+    built-in drawing of country_flags.py. Return (svg, source) or
+    (None, None).
+    """
+
+    if not key:
+        return None, None
+
+    custom = FLAGS_DIR / f"{key}.svg"
+
+    if custom.is_file():
+
+        try:
+
+            return custom.read_text(encoding="utf-8"), str(custom)
+
+        except (OSError, UnicodeDecodeError) as error:
+
+            print(f"WARNING: cannot read {custom}: {error}. Built-in flag used.")
+
+    svg = builtin_flag_svg(key)
+
+    return (svg, "built-in") if svg else (None, None)
+
+
+def set_flag(content, svg, country_name):
+    """
+    Replace the image of the flag next to the country name. Only src
+    and alt change: the CSS class, and therefore the size, is kept.
+    Return (content, replaced).
+    """
+
+    src = "data:image/svg+xml;base64," + base64.b64encode(
+        svg.encode("utf-8")
+    ).decode("ascii")
+
+    def replace(match):
+
+        rest = match.group(3)
+
+        # Descriptive alternative text for screen readers.
+        alt = html.escape(f"Flag of {country_name}", quote=True)
+
+        rest, count = re.subn(r'\balt="[^"]*"', f'alt="{alt}"', rest, count=1)
+
+        if not count:
+            rest = f' alt="{alt}"' + rest
+
+        return match.group(1) + src + match.group(2) + rest
+
+    content, count = FLAG_IMG_RE.subn(replace, content, count=1)
+
+    return content, bool(count)
 
 
 # ============================================================
@@ -443,8 +519,19 @@ def main():
 
     counts = count_resource_types(INPUT_DIR)
 
+    country_name, flag_key = country_info(country)
+
+    if not country_name:
+
+        print(
+            f"WARNING: no full name for {country} in country_flags.py: "
+            "the code is shown instead."
+        )
+
+        country_name = country
+
     values = {
-        "#COUNTRY_NAME#": country,
+        "#COUNTRY_NAME#": country_name,
         "#COUNTRY_ENDPOINT#": cell_text(cells, ENDPOINT_CELL) or state.get("service_url"),
         "#COUNTRY_DATE_HARVEST#": cell_text(cells, DATE_CELL),
         "#NUM_DATASET#": counts["dataset"],
@@ -494,6 +581,22 @@ def main():
 
     content, stars_shown = set_stars(content, cells)
 
+    svg, flag_source = flag_svg(flag_key)
+
+    if svg is None:
+
+        print(f"WARNING: no flag for {country}: the flag of the template is kept.")
+
+    else:
+
+        content, replaced = set_flag(content, svg, country_name)
+
+        if not replaced:
+
+            print(f"WARNING: flag image not found in {TEMPLATE_FILE}.")
+
+            flag_source = None
+
     leftovers = sorted(set(re.findall(r"#[A-Za-z_0-9]+#", content)) & set(values))
 
     if leftovers:
@@ -519,6 +622,10 @@ def main():
     # --------------------------------------------------------
 
     print(f"Dashboard of {country} saved to: {target}")
+
+    if svg is not None and flag_source:
+
+        print(f"  {'flag':<24} = {flag_key} ({flag_source})")
 
     for placeholder, value in values.items():
 

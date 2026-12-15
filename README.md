@@ -124,6 +124,8 @@ All scripts must be run from the repository root, because they use relative path
 | `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `IT.xlsx`) |
 | `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `<COUNTRY>.html` (e.g. `IT.html`) |
 | `country_dashboard.html` | HTML template of the country dashboard, with `#PLACEHOLDER#` markers |
+| `country_flags.py` | Full country names and flags (SVG) used by `generate_dashboard.py` |
+| `flags/` | Optional: exact flag SVGs (`flags/<key>.svg`) that replace the built-in ones |
 | `xlsx_summary.py` | Helper module that writes single cells of `summary.xlsx` |
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
 | `<COUNTRY>.xlsx` | Copy of `summary.xlsx` with the results of one country (e.g. `IT.xlsx`), created at the end of the run |
@@ -309,7 +311,7 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 
 | Placeholder | Value | Source |
 |-------------|-------|--------|
-| `#COUNTRY_NAME#` | Country code of the harvest | `metadata/download_state.json` |
+| `#COUNTRY_NAME#` | Full name of the country of the harvest (e.g. `Italy` for `IT`) | code in `metadata/download_state.json`, name in `country_flags.py` |
 | `#COUNTRY_ENDPOINT#` | Endpoint URL | `summary.xlsx` B1 |
 | `#COUNTRY_DATE_HARVEST#` | Harvest date/time | `summary.xlsx` B2 |
 | `#NUM_DATASET#` | Records with scope code `dataset` | counted in `metadata/` |
@@ -335,7 +337,16 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 
 The percentage in the tooltip of the stars, and the hidden value next to them, are updated too. If the value of an indicator is missing or is not a number, 5 empty stars and `n/a` are shown. The star icons are taken from the template itself.
 
-The template contains some fixed content that the script does not change: the country flag, the `Endpoint ID`, the trend arrows next to each DSi value and the stars of the MDi indicators.
+**Country name and flag.** `country_flags.py` maps every code of `countries_config.csv` to a full English name and to a flag. The four Belgian catalogues use the flag of Belgium, and Eurostat uses the flag of the European Union. The flag next to the name is replaced, but the `<img>` keeps its CSS class (`country-icon-md`, 20×20 px), so it has the same size as in the template. Its `alt` text becomes "Flag of <name>". For a code that is not in `country_flags.py`, the code is shown and the flag of the template is kept, with a warning. To add a country, add a line to `COUNTRIES` (and a flag to `FLAGS` if needed).
+
+The flags are square SVGs drawn by the script. Stripes and crosses follow the official proportions. Coats of arms and emblems (Croatia, Cyprus, Liechtenstein, Malta, Moldova, Portugal, Slovakia, Slovenia, Spain) are simplified, which is enough at 20×20 px. For an exact flag, save a square SVG as `flags/<key>.svg` (the key is the second value in `COUNTRIES`, e.g. `es`): it is used instead of the built-in one. The "1x1" files of [flag-icons](https://github.com/lipis/flag-icons) (MIT licence) can be used as they are, for example:
+
+```bash
+mkdir -p flags
+curl -o flags/es.svg https://raw.githubusercontent.com/lipis/flag-icons/main/flags/1x1/es.svg
+```
+
+The template contains some fixed content that the script does not change: the `Endpoint ID`, the trend arrows next to each DSi value and the stars of the MDi indicators.
 
 NSi4.4 is shown as plain text ("Not available", no stars) in the template. The script replaces it with the stars and the percentage like the other indicators. When a country has no transformation service, `17_calculate_NSi4.4.py` writes 0, so the dashboard shows 0% with 5 empty stars and not "Not available".
 
