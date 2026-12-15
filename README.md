@@ -317,10 +317,11 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 | `#NUM_SERVICES#` | Records with scope code `service` | counted in `metadata/` |
 | `#DSi_1_1#` – `#DSi_1_5#` | Indicators DSi1.1 – DSi1.5 | `summary.xlsx` B7 – B11 |
 | Stars of DSi2 – DSi2.3 | Number of full and empty stars (see below) | `summary.xlsx` B18 – B21 |
+| Stars of NSi2 – NSi2.2 | Number of full and empty stars (see below) | `summary.xlsx` B24 – B26 |
 
 `#NUM_DATASET#` + `#NUM_SERIES#` equals DSi1.1, and `#NUM_SERVICES#` equals DSi1.2, because the same rule on the scope code is used. A value that is not available is written as `n/a`. Values are HTML-escaped. As for `save_summary.py`, nothing is created when the metadata download is not complete.
 
-**Stars of the DSi2 indicators.** DSi2, DSi2.1, DSi2.2 and DSi2.3 (`summary.xlsx` B18 – B21) are shown with 5 stars: the full ones and, up to 5, the empty ones (outline only). The number of full stars depends on the percentage X of the indicator:
+**Stars of the DSi2 and NSi2 indicators.** DSi2, DSi2.1, DSi2.2 and DSi2.3 (`summary.xlsx` B18 – B21) and NSi2, NSi2.1 and NSi2.2 (B24 – B26) are shown with 5 stars: the full ones and, up to 5, the empty ones (outline only). The number of full stars depends on the percentage X of the indicator, with the same rule for all of them:
 
 | Percentage X | Full stars | Empty stars |
 |--------------|-----------|-------------|
@@ -333,7 +334,7 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 
 The percentage in the tooltip of the stars, and the hidden value next to them, are updated too. If the value of an indicator is missing or is not a number, 5 empty stars and `n/a` are shown. The star icons are taken from the template itself.
 
-The template contains some fixed content that the script does not change: the country flag, the `Endpoint ID`, the trend arrows next to each DSi value and the stars of the other indicators (MDi and NSi).
+The template contains some fixed content that the script does not change: the country flag, the `Endpoint ID`, the trend arrows next to each DSi value and the stars of the other indicators (MDi and NSi4).
 
 ### `xlsx_summary.py` – workbook helper
 

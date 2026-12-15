@@ -15,9 +15,10 @@ other scripts:
     #NUM_SERVICES#          records with scope code "service" (counted in metadata/)
     #DSi_1_1# ... #DSi_1_5# indicators DSi1.1 - DSi1.5        (summary.xlsx B7 - B11)
 
-The stars of the DSi2 indicators are also set, from the percentage of each
-indicator (summary.xlsx B18 - B21): DSi2, DSi2.1, DSi2.2 and DSi2.3 always
-show 5 stars, some full and the others empty (outline only):
+The stars of the DSi2 and NSi2 indicators are also set, from the percentage
+of each indicator (summary.xlsx B18 - B21 for DSi2, DSi2.1, DSi2.2, DSi2.3
+and B24 - B26 for NSi2, NSi2.1, NSi2.2). Every indicator always shows 5
+stars, some full and the others empty (outline only):
 
     0%  <= X < 10%    0 full stars
     10% <= X < 30%    1 full star
@@ -85,6 +86,9 @@ STAR_INDICATORS = {
     "DSi_2_1": "B19",  # DSi2.1
     "DSi_2_2": "B20",  # DSi2.2
     "DSi_2_3": "B21",  # DSi2.3
+    "NSi_2_0": "B24",  # NSi2
+    "NSi_2_1": "B25",  # NSi2.1
+    "NSi_2_2": "B26",  # NSi2.2
 }
 
 # Number of stars shown for each indicator (full + empty).
