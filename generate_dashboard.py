@@ -15,6 +15,21 @@ other scripts:
     #NUM_SERVICES#          records with scope code "service" (counted in metadata/)
     #DSi_1_1# ... #DSi_1_5# indicators DSi1.1 - DSi1.5        (summary.xlsx B7 - B11)
 
+The stars of the DSi2 indicators are also set, from the percentage of each
+indicator (summary.xlsx B18 - B21): DSi2, DSi2.1, DSi2.2 and DSi2.3 always
+show 5 stars, some full and the others empty (outline only):
+
+    0%  <= X < 10%    0 full stars
+    10% <= X < 30%    1 full star
+    30% <= X < 50%    2 full stars
+    50% <= X < 70%    3 full stars
+    70% <= X < 90%    4 full stars
+    90% <= X <= 100%  5 full stars
+
+The percentage shown in the tooltip of the stars (and in the hidden value
+next to them) is updated too. The full and the empty star are the SVGs
+already present in the template.
+
 The template is never modified. Only the Python standard library is used.
 
 It has to run after the indicator scripts (1_ ... 5_), because the DSi values
@@ -62,6 +77,35 @@ DSI_CELLS = {
 
 # Text written when a value is not available.
 NOT_AVAILABLE = "n/a"
+
+# Indicators shown with stars: CSS class prefix used in the template
+# (<span class="... DSi_2_0_rating">) -> cell of summary.xlsx.
+STAR_INDICATORS = {
+    "DSi_2_0": "B18",  # DSi2
+    "DSi_2_1": "B19",  # DSi2.1
+    "DSi_2_2": "B20",  # DSi2.2
+    "DSi_2_3": "B21",  # DSi2.3
+}
+
+# Number of stars shown for each indicator (full + empty).
+TOTAL_STARS = 5
+
+# (lower bound in %, full stars): the first row whose bound is <= X applies.
+STAR_RULES = (
+    (90, 5),   # 90% <= X <= 100%
+    (70, 4),   # 70% <= X < 90%
+    (50, 3),   # 50% <= X < 70%
+    (30, 2),   # 30% <= X < 50%
+    (10, 1),   # 10% <= X < 30%
+    (0, 0),    # 0%  <= X < 10%
+)
+
+# A star icon of the template. data-prefix is "fas" for a full star and
+# "far" for an empty one (outline only).
+STAR_SVG_RE = re.compile(
+    r'<svg class="svg-inline--fa fa-star [^>]*?data-prefix=(fas|far)[^>]*>.*?</svg>',
+    re.DOTALL,
+)
 
 GMD_NAMESPACE = "http://www.isotc211.org/2005/gmd"
 NS = {"gmd": GMD_NAMESPACE}
@@ -144,6 +188,145 @@ def cell_text(cells, cell):
     value = str(value).strip()
 
     return value or None
+
+
+# ============================================================
+# STARS
+# ============================================================
+
+def full_stars(percent):
+    """Number of full stars (0 - 5) for a percentage, see STAR_RULES."""
+
+    for lower_bound, stars in STAR_RULES:
+
+        if percent >= lower_bound:
+            return stars
+
+    return 0
+
+
+def parse_percent(text):
+    """Percentage as a float, or None when text is not a number."""
+
+    if text is None:
+        return None
+
+    try:
+
+        value = float(str(text).strip().rstrip("%").replace(",", "."))
+
+    except ValueError:
+
+        return None
+
+    # Rejects nan and infinity
+    if value != value or value in (float("inf"), float("-inf")):
+        return None
+
+    return value
+
+
+def template_stars(content):
+    """
+    Return (full_star_svg, empty_star_svg) taken from the template,
+    or None for the one that is not found.
+    """
+
+    full = empty = None
+
+    for match in STAR_SVG_RE.finditer(content):
+
+        if match.group(1) == "fas" and full is None:
+            full = match.group()
+
+        elif match.group(1) == "far" and empty is None:
+            empty = match.group()
+
+        if full and empty:
+            break
+
+    return full, empty
+
+
+def set_stars(content, cells):
+    """
+    Set the stars of the indicators in STAR_INDICATORS.
+
+    For each indicator the star icons inside <span ... X_rating> are
+    replaced with the full and empty stars that match its percentage,
+    and the percentage in the tooltip and in the hidden value
+    (<span class="h3 ... X d-none">) is updated. A value that is not
+    available shows only empty stars and the text n/a.
+
+    Return (content, shown) where shown maps the indicator class to
+    (percentage text, full stars).
+    """
+
+    full_svg, empty_svg = template_stars(content)
+
+    if not (full_svg and empty_svg):
+
+        print(
+            "WARNING: full or empty star icon not found in the template. "
+            "Stars not changed."
+        )
+
+        return content, {}
+
+    shown = {}
+
+    for name, cell in STAR_INDICATORS.items():
+
+        rating = re.compile(
+            r'(<span class="[^"]*\b' + name + r'_rating"[^>]*>\s*<div [^>]*?'
+            r'data-original-title=)[^\s>]+([^>]*>)'
+            r'(?:\s*<svg class="svg-inline--fa fa-star .*?</svg>)+'
+            r'(\s*</div>)',
+            re.DOTALL,
+        )
+
+        text = cell_text(cells, cell)
+
+        percent = parse_percent(text)
+
+        if percent is None:
+
+            stars, label = 0, NOT_AVAILABLE
+
+        else:
+
+            stars = full_stars(percent)
+
+            label = f"{text.rstrip('%').strip()}%"
+
+        star_icons = full_svg * stars + empty_svg * (TOTAL_STARS - stars)
+
+        content, count = rating.subn(
+            lambda match: (
+                match.group(1) + html.escape(label, quote=True)
+                + match.group(2) + star_icons + match.group(3)
+            ),
+            content,
+            count=1,
+        )
+
+        if not count:
+
+            print(f"WARNING: stars of {name} not found in {TEMPLATE_FILE}.")
+
+            continue
+
+        # Hidden value next to the stars, e.g. <span class="h3 ... DSi_2_0 d-none ...">92%</span>
+        content = re.sub(
+            r'(<span class="[^"]*\b' + name + r'\b[^"]*\bd-none[^"]*">)[^<]*(</span>)',
+            lambda match: match.group(1) + html.escape(label, quote=False) + match.group(2),
+            content,
+            count=1,
+        )
+
+        shown[name] = (label, stars)
+
+    return content, shown
 
 
 # ============================================================
@@ -257,6 +440,8 @@ def main():
         # Values are text inside HTML: escape &, < and >.
         content = content.replace(placeholder, html.escape(str(value), quote=False))
 
+    content, stars_shown = set_stars(content, cells)
+
     leftovers = sorted(set(re.findall(r"#[A-Za-z_0-9]+#", content)) & set(values))
 
     if leftovers:
@@ -286,6 +471,13 @@ def main():
     for placeholder, value in values.items():
 
         print(f"  {placeholder:<24} = {value if value not in (None, '') else NOT_AVAILABLE}")
+
+    for name, (label, stars) in stars_shown.items():
+
+        print(
+            f"  {name:<24} = {label:<5} {stars} full / "
+            f"{TOTAL_STARS - stars} empty stars"
+        )
 
     if missing_values:
 
