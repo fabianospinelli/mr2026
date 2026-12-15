@@ -15,10 +15,11 @@ other scripts:
     #NUM_SERVICES#          records with scope code "service" (counted in metadata/)
     #DSi_1_1# ... #DSi_1_5# indicators DSi1.1 - DSi1.5        (summary.xlsx B7 - B11)
 
-The stars of the DSi2 and NSi2 indicators are also set, from the percentage
-of each indicator (summary.xlsx B18 - B21 for DSi2, DSi2.1, DSi2.2, DSi2.3
-and B24 - B26 for NSi2, NSi2.1, NSi2.2). Every indicator always shows 5
-stars, some full and the others empty (outline only):
+The stars of the DSi2, NSi2 and NSi4 indicators are also set, from the
+percentage of each indicator (summary.xlsx B18 - B21 for DSi2, DSi2.1, DSi2.2,
+DSi2.3; B24 - B26 for NSi2, NSi2.1, NSi2.2; B29 - B33 for NSi4, NSi4.1, NSi4.2,
+NSi4.3, NSi4.4). Every indicator always shows 5 stars, some full and the
+others empty (outline only):
 
     0%  <= X < 10%    0 full stars
     10% <= X < 30%    1 full star
@@ -89,6 +90,11 @@ STAR_INDICATORS = {
     "NSi_2_0": "B24",  # NSi2
     "NSi_2_1": "B25",  # NSi2.1
     "NSi_2_2": "B26",  # NSi2.2
+    "NSi_4_0": "B29",  # NSi4
+    "NSi_4_1": "B30",  # NSi4.1
+    "NSi_4_2": "B31",  # NSi4.2
+    "NSi_4_3": "B32",  # NSi4.3
+    "NSi_4_4": "B33",  # NSi4.4
 }
 
 # Number of stars shown for each indicator (full + empty).
@@ -313,6 +319,26 @@ def set_stars(content, cells):
             content,
             count=1,
         )
+
+        if not count:
+
+            # The template shows an indicator without data as plain text
+            # (<span ... X_rating>Not available</span>, e.g. NSi4.4), with
+            # no stars: build the same markup used by the other indicators.
+            plain = re.compile(
+                r'(<span class="[^"]*\b' + name + r'_rating"[^>]*>)[^<]*(</span>)'
+            )
+
+            content, count = plain.subn(
+                lambda match: (
+                    match.group(1)
+                    + '<div title data-toggle=tooltip data-placement=top '
+                    + 'data-original-title=' + html.escape(label, quote=True) + '>'
+                    + star_icons + '</div>' + match.group(2)
+                ),
+                content,
+                count=1,
+            )
 
         if not count:
 
