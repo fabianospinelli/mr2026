@@ -23,3 +23,4 @@ python3 17_calculate_NSi4.4.py
 python3 10_accessibility.py
 python3 display_results.py
 python3 save_summary.py
+python3 generate_dashboard.py

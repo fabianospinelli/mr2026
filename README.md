@@ -122,6 +122,8 @@ All scripts must be run from the repository root, because they use relative path
 | `10_accessibility.py` | Link checker for the NSi2.x accessibility indicators |
 | `display_results.py` | Prints the indicators stored in `summary.xlsx` |
 | `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `IT.xlsx`) |
+| `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `<COUNTRY>.html` (e.g. `IT.html`) |
+| `country_dashboard.html` | HTML template of the country dashboard, with `#PLACEHOLDER#` markers |
 | `xlsx_summary.py` | Helper module that writes single cells of `summary.xlsx` |
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
 | `<COUNTRY>.xlsx` | Copy of `summary.xlsx` with the results of one country (e.g. `IT.xlsx`), created at the end of the run |
@@ -148,7 +150,8 @@ calculate.sh
  ├─ 13 … 17 NSi4, NSi4.1 – 4.4   network service conformity %   (B29 – B33)
  ├─ 10_accessibility.py          NSi2, NSi2.1, NSi2.2 %         (B24 – B26)
  ├─ display_results.py           terminal dashboard
- └─ save_summary.py              summary.xlsx ──► <COUNTRY>.xlsx
+ ├─ save_summary.py              summary.xlsx ──► <COUNTRY>.xlsx
+ └─ generate_dashboard.py        country_dashboard.html ──► <COUNTRY>.html
 ```
 
 Steps 1 to 17 do not access the network. They only read the XML files in `metadata/`, so they can be re-run at any time, for example after editing the logic, without harvesting again.
@@ -299,6 +302,24 @@ The last step of the pipeline. It reads the country chosen in step 0 from `metad
 - An existing `<COUNTRY>.xlsx` is overwritten with the new results.
 - No copy is made when the metadata download is not complete, because the indicators would refer to part of the records only. A warning is printed instead.
 - If the country file is open in Excel, the copy fails with a warning.
+
+### `generate_dashboard.py` – country dashboard
+
+Runs after `save_summary.py`. It copies the template `country_dashboard.html` to `<COUNTRY>.html` (for example `IT.html`) and replaces the placeholders with the values computed by the other scripts. The template is never modified.
+
+| Placeholder | Value | Source |
+|-------------|-------|--------|
+| `#COUNTRY_NAME#` | Country code of the harvest | `metadata/download_state.json` |
+| `#COUNTRY_ENDPOINT#` | Endpoint URL | `summary.xlsx` B1 |
+| `#COUNTRY_DATE_HARVEST#` | Harvest date/time | `summary.xlsx` B2 |
+| `#NUM_DATASET#` | Records with scope code `dataset` | counted in `metadata/` |
+| `#NUM_SERIES#` | Records with scope code `series` | counted in `metadata/` |
+| `#NUM_SERVICES#` | Records with scope code `service` | counted in `metadata/` |
+| `#DSi_1_1#` – `#DSi_1_5#` | Indicators DSi1.1 – DSi1.5 | `summary.xlsx` B7 – B11 |
+
+`#NUM_DATASET#` + `#NUM_SERIES#` equals DSi1.1, and `#NUM_SERVICES#` equals DSi1.2, because the same rule on the scope code is used. A value that is not available is written as `n/a`. Values are HTML-escaped. As for `save_summary.py`, nothing is created when the metadata download is not complete.
+
+The template contains some fixed content that the script does not change: the country flag, the `Endpoint ID` and the trend arrows next to each DSi value.
 
 ### `xlsx_summary.py` – workbook helper
 
