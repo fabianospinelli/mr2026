@@ -35,6 +35,20 @@ The percentage shown in the tooltip of the stars (and in the hidden value
 next to them) is updated too. The full and the empty star are the SVGs
 already present in the template.
 
+The trend icon below every DSi1, DSi2, NSi2 and NSi4 indicator compares the
+new value X with the value Y of the previous year, read from
+mr_2025_results.xlsx (row of the country):
+
+    change >= +10           arrow up
+    change <= -10           arrow down
+    -10 < change < +10      equals
+    no X or no Y            "-"
+
+For the DSi1 indicators (numbers of records) the change is relative,
+(X - Y) / Y * 100; for the other indicators (percentages) it is in
+percentage points, X - Y. These are the meanings of the tooltips of the
+template. The comparison is also printed at the end of the run.
+
 The flag next to the country name is replaced with the flag of the country
 (see country_flags.py). Only the image changes: the <img> keeps its CSS class
 (country-icon-md), so the flag has the same size as in the template.
@@ -133,6 +147,104 @@ NS = {"gmd": GMD_NAMESPACE}
 # Characters that cannot be used in a file name.
 UNSAFE_CHARACTERS = re.compile(r'[<>:"/\\|?*\s]')
 
+# ------------------------------------------------------------
+# Comparison with the previous year (trend arrows)
+# ------------------------------------------------------------
+
+# Results of the previous monitoring: first sheet, row 1 = indicator
+# names (DSi1.1, ..., NSi4.4), column A = country code, one row per country.
+PREVIOUS_RESULTS_FILE = Path("mr_2025_results.xlsx")
+
+# Codes of countries_config.csv that have a different code in the
+# previous results. Codes not listed here are looked up as they are.
+# The Belgian catalogues (BE-GEO, BE-GEOBRU, BE-VLAANDEREN, BE-WALLONIE)
+# are in the second sheet of the previous results, identified only by an
+# endpoint UUID: map them here when the UUID of each catalogue is known
+# (not supported yet), until then they show "-".
+PREVIOUS_YEAR_CODES = {
+    # "NEW_CODE": "OLD_CODE",
+}
+
+# Indicators with a trend arrow: CSS class prefix used in the template
+# (<p class="h5 text-center DSi_1_1_trend">) -> (indicator name in the
+# previous results, cell of summary.xlsx, kind of comparison).
+#   "count"   : DSi1.x are numbers; the change is relative,
+#               (X - Y) / Y * 100
+#   "percent" : the other indicators are percentages; the change is in
+#               percentage points, X - Y
+TREND_INDICATORS = {
+    "DSi_1_1": ("DSi1.1", "B7", "count"),
+    "DSi_1_2": ("DSi1.2", "B8", "count"),
+    "DSi_1_3": ("DSi1.3", "B9", "count"),
+    "DSi_1_4": ("DSi1.4", "B10", "count"),
+    "DSi_1_5": ("DSi1.5", "B11", "count"),
+    "DSi_2_0": ("DSi2", "B18", "percent"),
+    "DSi_2_1": ("DSi2.1", "B19", "percent"),
+    "DSi_2_2": ("DSi2.2", "B20", "percent"),
+    "DSi_2_3": ("DSi2.3", "B21", "percent"),
+    "NSi_2_0": ("NSi2", "B24", "percent"),
+    "NSi_2_1": ("NSi2.1", "B25", "percent"),
+    "NSi_2_2": ("NSi2.2", "B26", "percent"),
+    "NSi_4_0": ("NSi4", "B29", "percent"),
+    "NSi_4_1": ("NSi4.1", "B30", "percent"),
+    "NSi_4_2": ("NSi4.2", "B31", "percent"),
+    "NSi_4_3": ("NSi4.3", "B32", "percent"),
+    "NSi_4_4": ("NSi4.4", "B33", "percent"),
+}
+
+# Change (in % or percentage points) from which an arrow is shown:
+#   change >= +10            arrow up
+#   change <= -10            arrow down
+#   -10 < change < +10       equals
+TREND_THRESHOLD = 10
+
+# Icons (Font Awesome SVGs, the same as in the template).
+TREND_ICONS = {
+    "up": (
+        '<svg class="svg-inline--fa fa-arrow-up fa-w-14 fa-xs text-primary" '
+        'aria-hidden="true" focusable="false" data-prefix="fas" '
+        'data-icon="arrow-up" role="img" xmlns="http://www.w3.org/2000/svg" '
+        'viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" '
+        'd="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 '
+        '24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 '
+        '9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 '
+        '0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"></path></svg>'
+    ),
+    "down": (
+        '<svg class="svg-inline--fa fa-arrow-down fa-w-14 fa-xs text-primary" '
+        'aria-hidden="true" focusable="false" data-prefix="fas" '
+        'data-icon="arrow-down" role="img" xmlns="http://www.w3.org/2000/svg" '
+        'viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" '
+        'd="M413.1 222.5l22.2 22.2c9.4 9.4 9.4 24.6 0 33.9L241 473c-9.4 9.4-24.6 '
+        '9.4-33.9 0L12.7 278.6c-9.4-9.4-9.4-24.6 0-33.9l22.2-22.2c9.5-9.5 25-9.3 '
+        '34.3.4L184 343.4V56c0-13.3 10.7-24 24-24h32c13.3 0 24 10.7 24 '
+        '24v287.4l114.8-120.5c9.3-9.8 24.8-10 34.3-.4z"></path></svg>'
+    ),
+    "equal": (
+        '<svg class="svg-inline--fa fa-equals fa-w-14 fa-xs text-primary" '
+        'aria-hidden="true" focusable="false" data-prefix="fas" '
+        'data-icon="equals" role="img" xmlns="http://www.w3.org/2000/svg" '
+        'viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" '
+        'd="M416 304H32c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 '
+        '0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32zm0-192H32c-17.67 0-32 '
+        '14.33-32 32v32c0 17.67 14.33 32 32 32h384c17.67 0 32-14.33 '
+        '32-32v-32c0-17.67-14.33-32-32-32z"></path></svg>'
+    ),
+}
+
+# Tooltips of the arrows (same wording as the template).
+TREND_TITLES = {
+    ("count", "up"): "The value of this indicator increased of at least 10% of the value in the previous year",
+    ("count", "down"): "The value of this indicator decreased of at least 10% of the value in the previous year",
+    ("count", "equal"): "The value of this indicator increased or decreased of less than 10% of the value in the previous year",
+    ("percent", "up"): "The value of this indicator increased of at least 10% (10 percentage points) compared to the value in the previous year",
+    ("percent", "down"): "The value of this indicator decreased of at least 10% (10 percentage points) compared to the value in the previous year",
+    ("percent", "equal"): "The value of this indicator increased or decreased of less than 10% (10 percentage points) compared to the value in the previous year",
+}
+
+# Shown when there is no value to compare (as in the template).
+NO_TREND = "-"
+
 # Link of the "Download" button: #COUNTRY_EXCEL#.xlsx -> IT.xlsx.
 EXCEL_PLACEHOLDER = "#COUNTRY_EXCEL#"
 
@@ -225,6 +337,184 @@ def cell_text(cells, cell):
     value = str(value).strip()
 
     return value or None
+
+
+# ============================================================
+# TREND (comparison with the previous year)
+# ============================================================
+
+def read_previous_results(path, code):
+    """
+    Return ({indicator name: value text}, row code) for the country in
+    the previous results, ({}, None) when the file or the country is
+    not found. code is a code of countries_config.csv.
+    """
+
+    if not path.exists():
+
+        print(f"WARNING: {path} not found: no comparison with the previous year.")
+
+        return {}, None
+
+    try:
+
+        cells = read_cells(str(path))
+
+    except Exception as error:  # damaged or locked workbook
+
+        print(f"WARNING: cannot read {path}: {error}. No comparison with the previous year.")
+
+        return {}, None
+
+    previous_code = PREVIOUS_YEAR_CODES.get(code, code)
+
+    # Header: column letter -> indicator name.
+    header = {}
+    rows = {}
+
+    for ref, value in cells.items():
+
+        match = re.fullmatch(r"([A-Z]+)(\d+)", ref)
+
+        if not match:
+            continue
+
+        column, row = match.group(1), int(match.group(2))
+
+        if row == 1:
+            header[column] = str(value).strip()
+        elif column == "A" and str(value).strip():
+            rows[str(value).strip().upper()] = row
+
+    row = rows.get(previous_code.upper())
+
+    if row is None:
+
+        print(
+            f"WARNING: {previous_code} not found in {path}: "
+            "no comparison with the previous year."
+        )
+
+        return {}, None
+
+    values = {
+        name: cell_text(cells, f"{column}{row}")
+        for column, name in header.items()
+        if column != "A"
+    }
+
+    return values, previous_code
+
+
+def trend_direction(current, previous, kind):
+    """
+    "up", "down" or "equal" for the change from previous to current, or
+    (None, None) when one of the two values is missing. Return
+    (direction, change), change is in % ("count") or in percentage
+    points ("percent").
+    """
+
+    if current is None or previous is None:
+        return None, None
+
+    if kind == "count":
+
+        if previous == 0:
+
+            # No relative change from 0: any new record is an increase.
+            change = 0.0 if current == 0 else float("inf")
+
+        else:
+
+            change = (current - previous) / previous * 100
+
+    else:
+
+        change = current - previous
+
+    # Round away floating point noise (e.g. 9.999999999999998).
+    change = round(change, 6) if change != float("inf") else change
+
+    if change >= TREND_THRESHOLD:
+        return "up", change
+
+    if change <= -TREND_THRESHOLD:
+        return "down", change
+
+    return "equal", change
+
+
+def set_trends(content, cells, previous):
+    """
+    Set the trend icon of the indicators in TREND_INDICATORS: arrow up,
+    arrow down or equals, with the matching tooltip, or "-" when there
+    is no value to compare. Return (content, shown), shown maps the
+    indicator class to (current, previous, change, direction).
+    """
+
+    shown = {}
+
+    for name, (indicator, cell, kind) in TREND_INDICATORS.items():
+
+        current_text = cell_text(cells, cell)
+        previous_text = previous.get(indicator)
+
+        direction, change = trend_direction(
+            parse_percent(current_text), parse_percent(previous_text), kind
+        )
+
+        # The trend paragraph: <p class="h5 text-center X_trend" ...>
+        # holding either the icon (<div ...><svg/></div><p></p>) or "-".
+        pattern = re.compile(
+            r'(<p class="[^"]*\b' + name + r'_trend"([^>]*)>)'
+            r'(?:<div\b[^>]*>.*?</div><p></p>|[^<]*</p>)',
+            re.DOTALL,
+        )
+
+        def replace(match):
+
+            opening, attributes = match.group(1), match.group(2)
+
+            if direction is None:
+                return opening + NO_TREND + "</p>"
+
+            # A <div> is not allowed inside a <p>: the script of the
+            # template puts it back thanks to data-sf-nesting-track-id
+            # (see set_stars). Reuse the id of the paragraph, or add one.
+            track = re.search(r"data-sf-nesting-track-id=([^\s>]+)", attributes)
+
+            if track:
+
+                track_id = track.group(1)
+
+            else:
+
+                track_id = f"dashboard_{name}_trend"
+
+                opening = opening[:-1] + f" data-sf-nesting-track-id={track_id}>"
+
+            title = html.escape(TREND_TITLES[(kind, direction)], quote=True)
+
+            return (
+                opening
+                + '<div title data-toggle=tooltip data-placement=bottom '
+                + f'data-original-title="{title}" '
+                + f"data-sf-nesting-track-id={track_id}.1>"
+                + TREND_ICONS[direction]
+                + "</div><p></p>"
+            )
+
+        content, count = pattern.subn(replace, content, count=1)
+
+        if not count:
+
+            print(f"WARNING: trend of {name} not found in {TEMPLATE_FILE}.")
+
+            continue
+
+        shown[name] = (indicator, current_text, previous_text, change, direction)
+
+    return content, shown
 
 
 # ============================================================
@@ -633,6 +923,10 @@ def main():
 
     content, stars_shown = set_stars(content, cells)
 
+    previous, previous_code = read_previous_results(PREVIOUS_RESULTS_FILE, country)
+
+    content, trends_shown = set_trends(content, cells, previous)
+
     content, excel_how = set_excel_link(content, country)
 
     if excel_how is None:
@@ -704,6 +998,33 @@ def main():
         print(
             f"  {name:<24} = {label:<5} {stars} full / "
             f"{TOTAL_STARS - stars} empty stars"
+        )
+
+    # Comparison with the previous year.
+    print()
+    print(
+        f"Comparison with the previous year ({PREVIOUS_RESULTS_FILE}"
+        + (f", {previous_code}" if previous_code else ", no data")
+        + "):"
+    )
+    print(f"  {'indicator':<10} {'new':>8} {'previous':>9} {'change':>10}  trend")
+
+    symbols = {"up": "up", "down": "down", "equal": "=", None: NO_TREND}
+
+    for name, (indicator, current_text, previous_text, change, direction) in trends_shown.items():
+
+        unit = "%" if TREND_INDICATORS[name][2] == "count" else " pt"
+
+        if change is None:
+            change_text = ""
+        elif change == float("inf"):
+            change_text = "from 0"
+        else:
+            change_text = f"{change:+.1f}{unit}"
+
+        print(
+            f"  {indicator:<10} {current_text or NOT_AVAILABLE:>8} "
+            f"{previous_text or NOT_AVAILABLE:>9} {change_text:>10}  {symbols[direction]}"
         )
 
     if missing_values:

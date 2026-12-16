@@ -35,4 +35,3 @@ RO,https://geoportal.gov.ro/metadata_manager_v2/csw
 SE,https://www.geodata.se/geodataportalen/srv/swe/csw-inspire
 SI,https://eprostor.gov.si/imps/srv/slv/csw-INSPIRE
 SK,https://rpi.gov.sk/csw-inspire?request=GetCapabilities&service=CSW&version=2.0.2
-NEW_HU,https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?service=CSW&version=2.0.2&request=GetCapabilities
