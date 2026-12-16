@@ -3,8 +3,8 @@ Generate the country dashboard (e.g. IT.html) from country_dashboard.html.
 
 The country is read from metadata/download_state.json, written by
 0_download_csw_iso19139.py. A copy of the template country_dashboard.html is
-created with the name <COUNTRY>.html (for example IT.html after the harvest
-of Italy) and its placeholders are replaced with the values computed by the
+created in the folder results/ with the name <COUNTRY>.html (for example
+results/IT.html after the harvest of Italy) and its placeholders are replaced with the values computed by the
 other scripts:
 
     #COUNTRY_NAME#          full name of the country of the harvest (from the
@@ -81,6 +81,11 @@ from display_results import read_cells
 # ============================================================
 
 TEMPLATE_FILE = Path("country_dashboard.html")
+
+# Folder receiving the country dashboard (created if missing). It is the
+# same folder where save_summary.py saves <COUNTRY>.xlsx, so the relative
+# link of the "Download" button (IT.xlsx) works.
+RESULTS_DIR = Path("results")
 
 SUMMARY_FILE = Path("summary.xlsx")
 
@@ -958,11 +963,11 @@ def main():
 
         print(f"WARNING: placeholders still present: {', '.join(leftovers)}")
 
-    target = TEMPLATE_FILE.with_name(
-        UNSAFE_CHARACTERS.sub("_", country) + ".html"
-    )
+    target = RESULTS_DIR / (UNSAFE_CHARACTERS.sub("_", country) + ".html")
 
     try:
+
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
         target.write_bytes(content.encode("utf-8"))
 

@@ -122,15 +122,15 @@ All scripts must be run from the repository root, because they use relative path
 | `10_accessibility.py` | Link checker for the NSi2.x accessibility indicators |
 | `11_accessibility.py` | Alternative to `10_accessibility.py`: same checks, NSi2.x percentages over all data sets |
 | `display_results.py` | Prints the indicators stored in `summary.xlsx` |
-| `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `IT.xlsx`) |
-| `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `<COUNTRY>.html` (e.g. `IT.html`) |
+| `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `results/IT.xlsx`) |
+| `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `results/<COUNTRY>.html` (e.g. `results/IT.html`) |
 | `country_dashboard.html` | HTML template of the country dashboard, with `#PLACEHOLDER#` markers |
 | `country_flags.py` | Full country names and flags (SVG) used by `generate_dashboard.py` |
 | `mr_2025_results.xlsx` | Indicators of the previous monitoring (2025), used for the trend arrows of the dashboard |
 | `flags/` | Optional: exact flag SVGs (`flags/<key>.svg`) that replace the built-in ones |
 | `xlsx_summary.py` | Helper module that writes single cells of `summary.xlsx` |
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
-| `<COUNTRY>.xlsx` | Copy of `summary.xlsx` with the results of one country (e.g. `IT.xlsx`), created at the end of the run |
+| `results/` | Country files created at the end of the run: `<COUNTRY>.xlsx` (copy of `summary.xlsx`) and `<COUNTRY>.html` (dashboard), e.g. `results/IT.xlsx` and `results/IT.html` |
 | `summary.csv` | Aggregated output of the accessibility check |
 | `removed/` | Older NSi2 scripts, no longer used (they are also commented out in `calculate.sh`) |
 
@@ -154,8 +154,8 @@ calculate.sh
  ├─ 13 … 17 NSi4, NSi4.1 – 4.4   network service conformity %   (B29 – B33)
  ├─ 10_accessibility.py          NSi2, NSi2.1, NSi2.2 %         (B24 – B26)
  ├─ display_results.py           terminal dashboard
- ├─ save_summary.py              summary.xlsx ──► <COUNTRY>.xlsx
- └─ generate_dashboard.py        country_dashboard.html ──► <COUNTRY>.html
+ ├─ save_summary.py              summary.xlsx ──► results/<COUNTRY>.xlsx
+ └─ generate_dashboard.py        country_dashboard.html ──► results/<COUNTRY>.html
 ```
 
 Steps 1 to 17 do not access the network. They only read the XML files in `metadata/`, so they can be re-run at any time, for example after editing the logic, without harvesting again.
@@ -313,7 +313,7 @@ It stops at the `-----` separator row, so the "Additional information" block of 
 
 ### `save_summary.py` – country copy of the results
 
-The last step of the pipeline. It reads the country chosen in step 0 from `metadata/download_state.json` and copies `summary.xlsx` to `<COUNTRY>.xlsx`, for example `IT.xlsx` for Italy or `BE-GEO.xlsx`. The code is the first column of `countries_config.csv`.
+The last step of the pipeline. It reads the country chosen in step 0 from `metadata/download_state.json` and copies `summary.xlsx` to `results/<COUNTRY>.xlsx`, for example `results/IT.xlsx` for Italy or `results/BE-GEO.xlsx`. The code is the first column of `countries_config.csv`. The `results/` folder is created if it does not exist.
 
 - The worksheet inside the copy is renamed with the same code, so `IT.xlsx` contains a sheet called `IT`. Characters that Excel does not allow in sheet names are replaced with `_`, and the name is cut to 31 characters.
 - `summary.xlsx` is **copied, not renamed**, and is never modified. It is the template every script writes into, so it has to stay in place for the next run.
@@ -323,7 +323,7 @@ The last step of the pipeline. It reads the country chosen in step 0 from `metad
 
 ### `generate_dashboard.py` – country dashboard
 
-Runs after `save_summary.py`. It copies the template `country_dashboard.html` to `<COUNTRY>.html` (for example `IT.html`) and replaces the placeholders with the values computed by the other scripts. The template is never modified.
+Runs after `save_summary.py`. It copies the template `country_dashboard.html` to `results/<COUNTRY>.html` (for example `results/IT.html`), next to the workbook saved by `save_summary.py`, so the relative link of the Download button (`IT.xlsx`) works. It then replaces the placeholders with the values computed by the other scripts. The template is never modified.
 
 | Placeholder | Value | Source |
 |-------------|-------|--------|
