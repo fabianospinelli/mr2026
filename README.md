@@ -38,8 +38,8 @@ Only two scripts need packages that are not part of the standard library:
 
 | Package | Used by | Purpose |
 |---------|---------|---------|
-| [`requests`](https://pypi.org/project/requests/) | `0_download_csw_iso19139.py`, `10_accessibility.py` | HTTP calls to the CSW catalogue and to the view/download services |
-| [`lxml`](https://pypi.org/project/lxml/) | `10_accessibility.py` | Fast XML parsing of the metadata records (XPath on `gmd:URL`) |
+| [`requests`](https://pypi.org/project/requests/) | `0_download_csw_iso19139.py`, `10_accessibility.py`, `11_accessibility.py` | HTTP calls to the CSW catalogue and to the view/download services |
+| [`lxml`](https://pypi.org/project/lxml/) | `10_accessibility.py`, `11_accessibility.py` | Fast XML parsing of the metadata records (XPath on `gmd:URL`) |
 
 ### Installation
 
@@ -120,6 +120,7 @@ All scripts must be run from the repository root, because they use relative path
 | `0_download_csw_iso19139.py` | Harvests the metadata from the CSW |
 | `1_...` to `17_...` | One script per indicator |
 | `10_accessibility.py` | Link checker for the NSi2.x accessibility indicators |
+| `11_accessibility.py` | Alternative to `10_accessibility.py`: same checks, NSi2.x percentages over all data sets |
 | `display_results.py` | Prints the indicators stored in `summary.xlsx` |
 | `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `IT.xlsx`) |
 | `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `<COUNTRY>.html` (e.g. `IT.html`) |
@@ -267,6 +268,20 @@ python3 10_accessibility.py [--fresh] [metadata_dir] [summary.xlsx]
 ```
 
 Two complete runs can still differ slightly, because server availability and response times change from one moment to another.
+
+**Alternative: `11_accessibility.py` (percentages over all data sets)**
+
+`11_accessibility.py` is a variant that can replace `10_accessibility.py`. To use it, change the line `python3 10_accessibility.py` in `calculate.sh` to `python3 11_accessibility.py`. The extraction, the checks, the resume and `--fresh` work in the same way. Only the denominators change: every percentage is computed over **all** the data sets, including those without a URL of that kind.
+
+| Indicator | Cell | `10_accessibility.py` | `11_accessibility.py` |
+|-----------|------|-----------------------|-----------------------|
+| **NSi2.1** | B25 | viewable data sets / data sets **with** a view URL | viewable data sets / **all** data sets |
+| **NSi2.2** | B26 | downloadable data sets / data sets **with** a download URL | downloadable data sets / **all** data sets |
+| **NSi2** | B24 | viewable **and** downloadable / all data sets | viewable **and** downloadable / all data sets |
+
+A data set is viewable (or downloadable) as soon as **one** of its view (or download) URLs is reachable. For example, with 3 download URLs it is enough that 1 responds, and the remaining ones are not requested. A data set without any view URL counts as not viewable. With `11_accessibility.py`, NSi2.1 and NSi2.2 are therefore lower than or equal to the values of `10_accessibility.py`, while NSi2 is the same.
+
+The two scripts write separate files, so they never mix results: `view/View_dataset*.csv`, `download/Download_dataset*.csv` and the marker `.accessibility11_complete`. `summary.csv` has one extra column with the number of data sets.
 
 ### NSi4.x – Conformity of network services
 
