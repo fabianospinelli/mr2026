@@ -301,7 +301,7 @@ The business question is: **are the network services declared compliant with the
 | `16_calculate_NSi4.3.py` | **NSi4.3** | B32 | Download services: provide the data itself, e.g. WFS, Atom, WCS and OGC API Features |
 | `17_calculate_NSi4.4.py` | **NSi4.4** | B33 | Transformation services: convert data, for example between coordinate systems |
 
-Formula: conformant services of that type / services of that type × 100, rounded to the nearest integer. If there are no services of that type, the indicator is 0.
+Formula: conformant services of that type / services of that type × 100, rounded to the nearest integer. If there are no services of that type (for example no discovery service for NSi4.1), the indicator is **not available**, not 0%: its cell in `summary.xlsx` is left empty, `display_results.py` shows `n/a`, and the dashboard shows "Not available" with the trend `-`.
 
 ### `display_results.py` – terminal dashboard
 
@@ -354,7 +354,7 @@ Runs after `save_summary.py`. It copies the template `country_dashboard.html` to
 | 70% ≤ X < 90% | 4 | 1 |
 | 90% ≤ X ≤ 100% | 5 | 0 |
 
-The percentage in the tooltip of the stars, and the hidden value next to them, are updated too. If the value of an indicator is missing or is not a number, 5 empty stars and `n/a` are shown. The star icons are taken from the template itself.
+The percentage in the tooltip of the stars, and the hidden value next to them, are updated too. If the value of an indicator is missing (empty cell, for example an NSi4.x indicator when there is no service of that type) or is not a number, no stars are shown but the text "Not available", and the trend is `-`. The star icons are taken from the template itself.
 
 **Trend compared with the previous year.** Below every DSi1, DSi2, NSi2 and NSi4 indicator the dashboard shows an arrow that compares the new value X with the value Y of the previous monitoring. Y is read from `mr_2025_results.xlsx` (first sheet, one row per country code, one column per indicator):
 
@@ -380,7 +380,7 @@ curl -o flags/es.svg https://raw.githubusercontent.com/lipis/flag-icons/main/fla
 
 The template contains some fixed content that the script does not change: the `Endpoint ID`, and the stars and trend arrows of the MDi indicators.
 
-NSi4.4 is shown as plain text ("Not available", no stars) in the template. The script replaces it with the stars and the percentage like the other indicators. When a country has no transformation service, `17_calculate_NSi4.4.py` writes 0, so the dashboard shows 0% with 5 empty stars and not "Not available".
+NSi4.4 is shown as plain text ("Not available", no stars) in the template. When it has a value, the script replaces it with the stars and the percentage like the other indicators. When a country has no transformation service, `17_calculate_NSi4.4.py` leaves the cell empty and the dashboard keeps "Not available".
 
 ### `xlsx_summary.py` – workbook helper
 

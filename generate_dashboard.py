@@ -109,6 +109,10 @@ DSI_CELLS = {
 # Text written when a value is not available.
 NOT_AVAILABLE = "n/a"
 
+# Shown instead of the stars when an indicator has no value (same text
+# as the template, e.g. NSi4.x when there is no service of that type).
+NOT_AVAILABLE_TEXT = "Not available"
+
 # Indicators shown with stars: CSS class prefix used in the template
 # (<span class="... DSi_2_0_rating">) -> cell of summary.xlsx.
 STAR_INDICATORS = {
@@ -681,6 +685,38 @@ def template_stars(content):
     return full, empty
 
 
+def set_not_available(content, name):
+    """
+    Show "Not available" instead of the stars of an indicator: the
+    content of <span ... X_rating> (stars or text) and the hidden value
+    next to it are replaced. Return (content, count).
+    """
+
+    rating = re.compile(
+        r'(<span class="[^"]*\b' + name + r'_rating"[^>]*>)'
+        r'(?:\s*<div\b.*?</div>|[^<]*)'
+        r'(</span>)',
+        re.DOTALL,
+    )
+
+    content, count = rating.subn(
+        lambda match: match.group(1) + NOT_AVAILABLE_TEXT + match.group(2),
+        content,
+        count=1,
+    )
+
+    if count:
+
+        content = re.sub(
+            r'(<span class="[^"]*\b' + name + r'\b[^"]*\bd-none[^"]*">)[^<]*(</span>)',
+            lambda match: match.group(1) + NOT_AVAILABLE_TEXT + match.group(2),
+            content,
+            count=1,
+        )
+
+    return content, count
+
+
 def set_stars(content, cells):
     """
     Set the stars of the indicators in STAR_INDICATORS.
@@ -724,13 +760,22 @@ def set_stars(content, cells):
 
         if percent is None:
 
-            stars, label = 0, NOT_AVAILABLE
+            # No value (e.g. NSi4.1 when the country has no discovery
+            # service, so the cell of summary.xlsx is empty): no stars,
+            # only the text "Not available", as in the template.
+            content, count = set_not_available(content, name)
 
-        else:
+            if not count:
+                print(f"WARNING: stars of {name} not found in {TEMPLATE_FILE}.")
+                continue
 
-            stars = full_stars(percent)
+            shown[name] = (NOT_AVAILABLE_TEXT, None)
 
-            label = f"{text.rstrip('%').strip()}%"
+            continue
+
+        stars = full_stars(percent)
+
+        label = f"{text.rstrip('%').strip()}%"
 
         star_icons = full_svg * stars + empty_svg * (TOTAL_STARS - stars)
 
@@ -999,6 +1044,12 @@ def main():
         print(f"  {placeholder:<24} = {value if value not in (None, '') else NOT_AVAILABLE}")
 
     for name, (label, stars) in stars_shown.items():
+
+        if stars is None:
+
+            print(f"  {name:<24} = {label} (no stars, trend '-')")
+
+            continue
 
         print(
             f"  {name:<24} = {label:<5} {stars} full / "
