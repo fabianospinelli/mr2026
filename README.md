@@ -130,7 +130,7 @@ All scripts must be run from the repository root, because they use relative path
 | `flags/` | Optional: exact flag SVGs (`flags/<key>.svg`) that replace the built-in ones |
 | `xlsx_summary.py` | Helper module that writes single cells of `summary.xlsx` |
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
-| `results/` | Country files created at the end of the run: `<COUNTRY>.xlsx` (copy of `summary.xlsx`) and `<COUNTRY>.html` (dashboard), e.g. `results/IT.xlsx` and `results/IT.html` |
+| `results/` | Country files created at the end of the run: `<COUNTRY>.xlsx` (copy of `summary.xlsx`), `<COUNTRY>.html` (dashboard) and `<COUNTRY>.log` (everything shown on screen), e.g. `results/IT.xlsx`, `results/IT.html` and `results/IT.log` |
 | `summary.csv` | Aggregated output of the accessibility check |
 | `removed/` | Older NSi2 scripts, no longer used (they are also commented out in `calculate.sh`) |
 
@@ -166,7 +166,9 @@ Steps 1 to 17 do not access the network. They only read the XML files in `metada
 
 ### `calculate.sh`
 
-A plain sequence of `python3` calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` and `save_summary.py` have to run last, after every indicator has been written. The NSi2 lines that point to the old scripts in `removed/` are commented out, because `10_accessibility.py` now computes those indicators.
+**Log of the run.** Everything shown on screen, including warnings and errors (stderr), is also written to `results/<COUNTRY>.log`, for example `results/IT.log`. The country is known only after the menu of step 0, so the output first goes to `results/calculate_<date>_<time>.log`, which is renamed at the end, also when the run is stopped with Ctrl+C. If no country is known (no harvest yet), the log keeps the timestamped name. A new run of the same country replaces its log. The log starts and ends with the date and time of the run. The answers typed at the prompts are not in the log, only the prompts and the messages that follow them (for example `Country  : IT`). The scripts run with `PYTHONUNBUFFERED=1`, so the output appears on screen line by line as before. The interpreter is `python3`; another one can be used with `PYTHON=python ./calculate.sh`.
+
+A sequence of Python calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` and `save_summary.py` have to run last, after every indicator has been written. The NSi2 lines that point to the old scripts in `removed/` are commented out, because `10_accessibility.py` now computes those indicators.
 
 ### `0_download_csw_iso19139.py` – metadata harvesting
 
