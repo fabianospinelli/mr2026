@@ -181,7 +181,7 @@ A sequence of Python calls. It clears the terminal and runs the scripts in the o
    - When deletion is confirmed, the `part_XXXX` sub-folders, the progress files and the `view/` and `download/` folders of the link checker are deleted.
 3. Sends a `GetCapabilities` request, saves the response as `metadata/GetCapabilities.xml` and checks that the server advertises the ISO 19139 (GMD) output schema. If it does not, the script stops. It does not fall back to Dublin Core records, because those cannot be used for the indicators.
 4. Detects which `typeNames` value the server accepts: `gmd:MD_Metadata` first, then `csw:Record`. Some catalogues, for example the Italian RNDT, accept only the second one.
-5. Pages through `GetRecords` with 100 records per page and saves every `gmd:MD_Metadata` record as a separate XML file named after its `fileIdentifier`. Records that come back twice (unstable server ordering) are saved once. Pagination follows the `nextRecord` attribute. If the server ignores `startPosition`, the loop stops.
+5. Pages through `GetRecords` with 100 records per page and saves every metadata record as a separate XML file named after its `fileIdentifier`. Besides the standard `gmd:MD_Metadata`, records with the root element of a national profile are accepted, for example `gmd:CHE_MD_Metadata` of the Swiss profile used by geocat.ch (Switzerland, Liechtenstein), and `gmi:MI_Metadata` (ISO 19115-2). Records that come back twice (unstable server ordering) are saved once. Pagination follows the `nextRecord` attribute. If the server ignores `startPosition`, the loop stops.
 6. Writes the endpoint URL to **B1** and the harvest date/time to **B2** of `summary.xlsx`.
 
 **Robustness**
