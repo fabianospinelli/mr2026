@@ -80,7 +80,7 @@ clear
     #"$PYTHON" 20_calculate_NSi2.py
     #"$PYTHON" 21_calculate_NSi2.1.py
     #"$PYTHON" 22_calculate_NSi2.2.py
-    "$PYTHON" 10_accessibility.py
+    "$PYTHON" 11_accessibility.py
     "$PYTHON" display_results.py
     "$PYTHON" save_summary.py
     "$PYTHON" generate_dashboard.py
