@@ -15,7 +15,7 @@ EL,http://geoportal.ypen.gr/geonetwork/srv/eng/csw
 ES,http://www.idee.es/csw-codsi-idee/srv/spa/csw
 EUROSTAT,https://vanilla.geocat.net/geonetwork/srv/eng/csw-eurostat
 FI,https://www.paikkatietohakemisto.fi/geonetwork/srv/fin/csw?service=CSW&request=GetCapabilities
-FR,https://www.geocatalogue.fr/geonetwork/srv/eng/csw
+FR,https://www.geocatalogue.fr/geonetwork/rapportage/fre/csw?SERVICE=CSW&REQUEST=GetCapabilities
 HR,https://geoportal.nipp.hr/geonetwork/srv/hrv/csw-inspire
 HU,https://inspire.lechnerkozpont.hu/geonetwork/srv/eng/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetCapabilities
 IE,https://inspire.geohive.ie/geoportal/csw
