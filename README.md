@@ -18,11 +18,9 @@ That yearly report, required by [Implementing Decision 2019/1372](http://data.eu
 | **NSi2.x** | Can users actually see and download the data through working services? (dataset accessibility) |
 | **NSi4.x** | How many network services are declared conformant to the network service Regulation? (service conformity) |
 
-In the 2026 Monitoring exercise, these values are automatically computed by the European Commission directly from the metadata harvested from the national catalogues; the only exception is represented by the indicators in the `MDi1.x` family, which will not be calculated based on a validation of the full set of metadata, but only on a sample. The tool reproduces that calculation locally. A national contact point can then:
+In the 2026 Monitoring exercise, these values are automatically computed by the European Commission's Joint Research Centre directly from the metadata harvested from the national catalogues; the only exception is represented by the indicators in the `MDi1.x` family, which will not be calculated based on a validation of the full set of metadata, but only on a sample (this calculation is not addressed by the tool described at this page). The tool reproduces that calculation locally. 
 
-- check the figures that will appear in the official monitoring before they are published;
-- find out why an indicator is low, for example missing keywords, a wrong conformity declaration or broken service URLs;
-- measure the effect of a metadata clean-up immediately, without waiting for the next Geoportal harvest.
+Anyone can run the calculation for any specific country and get a preview of the Monitoring results; in addition, the open source nature of the tool ensures full transparency on the actual details of the calculation.
 
 ## Requirements
 
