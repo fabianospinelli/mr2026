@@ -1,23 +1,24 @@
 # INSPIRE Monitoring Indicators Calculator
 
-This repository computes the **INSPIRE monitoring indicators** for one country (or one national/regional catalogue) starting from the metadata published in its CSW discovery service.
+This repository enables the calculation of the **INSPIRE monitoring indicators** for one country (or one national/regional catalogue) starting from the metadata published in its CSW discovery service.
 
-The pipeline is driven by `calculate.sh`. It harvests every ISO 19139 metadata record from the selected catalogue, analyses the records offline, checks whether the view and download services they point to are reachable, writes every indicator into `summary.xlsx`, and finally prints a dashboard of the results in the terminal.
+The pipeline is driven by the script `calculate.sh`. It harvests every ISO 19139 metadata record from the selected catalogue, analyses the records offline, checks whether the view and download services of the catalogue datasets are reachable, writes the indicator values into a file (`summary.xlsx`), and finally prints the results in the terminal.
 
-## Business context
+## Policy context
 
-[INSPIRE](https://inspire.ec.europa.eu/) (Directive 2007/2/EC) is the EU legal framework for sharing spatial (geographic) data across public authorities. Every Member State has to make its spatial data sets **discoverable** (metadata), **viewable** and **downloadable** (network services) and **interoperable** (harmonised data models), and has to report every year on how far it has got.
+The [INSPIRE Directive](https://inspire.ec.europa.eu/) represents the EU legal framework for sharing spatial data across public authorities. Every Member State has to make its spatial data sets **discoverable** (through metadata), **viewable** and **downloadable** (through network services) and **interoperable** (through harmonised data models), and has to report every year on how far it has got.
 
-That yearly report is the *INSPIRE monitoring*. It is a set of indicators that measure:
+That yearly report, required by [Implementing Decision 2019/1372](http://data.europa.eu/eli/dec_impl/2019/1372/oj) includes the values of a set of indicators that measure:
 
-| Family | Question answered |
-|--------|-------------------|
-| **DSi1.x** | How many data sets and services exist, and which ones matter most? (availability) |
-| **DSi2.x** | How many data sets are declared conformant to the interoperability rules? |
-| **NSi2.x** | Can users actually see and download the data through working services? (accessibility) |
-| **NSi4.x** | How many network services are declared conformant to the network services rules? |
+| Family of indicators | Question answered |
+|------------|-------------------|
+| **DSi1.x** | How many data sets and services exist, and which ones matter most? (dataset availability) |
+| **MDi1.x** | How many metadata are conformant to the metadata Regulation? (metadata conformity) |
+| **DSi2.x** | How many data sets are declared conformant to the interoperability Regulation? (dataset conformity) |
+| **NSi2.x** | Can users actually see and download the data through working services? (dataset accessibility) |
+| **NSi4.x** | How many network services are declared conformant to the network service Regulation? (service conformity) |
 
-Today these values are computed by the European Commission directly from the metadata harvested by the INSPIRE Geoportal. This tool reproduces that calculation locally. A national contact point can then:
+In the 2026 Monitoring exercise, these values are automatically computed by the European Commission directly from the metadata harvested from the national catalogues; the only exception is represented by the indicators in the `MDi1.x` family, which will not be calculated based on a validation of the full set of metadata, but only on a sample. The tool reproduces that calculation locally. A national contact point can then:
 
 - check the figures that will appear in the official monitoring before they are published;
 - find out why an indicator is low, for example missing keywords, a wrong conformity declaration or broken service URLs;
@@ -30,7 +31,7 @@ Today these values are computed by the European Commission directly from the met
 - A Bash shell to run `calculate.sh` (Linux, macOS, WSL or Git Bash on Windows)
 - Network access to the CSW catalogue and to the view/download service URLs
 
-The indicator scripts that only read the metadata (`1_...` to `9_...` and `13_...` to `17_...`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
+The indicator scripts that only read the metadata (from `1_....py` to `9_....py` and from `13_....py` to `17_....py`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
 
 ### Third-party libraries
 
@@ -206,7 +207,7 @@ The business question is: **what share of the data sets is declared compliant wi
 
 **Common conformity rule** (used by scripts 6 to 9):
 
-A data set (`dataset` or `series`) is **conformant** when it contains one `gmd:DQ_ConformanceResult` that meets **both** of these conditions:
+A data set (`dataset` or `series`) is considered **conformant** when its metadata record contains one `gmd:DQ_ConformanceResult` that meets **both** of these conditions:
 
 - the specification title (`gmd:specification/gmd:CI_Citation/gmd:title`) contains `1089/2010`, either in the text or in the `xlink:href` of an anchor;
 - the **same** result has `gmd:pass/gco:Boolean = true`. `1` is also accepted, and so is the lower-case `gco:boolean`.
@@ -235,7 +236,7 @@ The annex split matters for business purposes. Annex I and II data are the refer
 
 ### NSi2.x – Accessibility through view and download services (`11_accessibility.py`)
 
-The business question is: **can users actually see and get the data?** A data set that is well described but has no working service is useless in practice. This is the only step that calls external services, so its results reflect the real state of the infrastructure at the time of the run.
+The business question is: **can users actually visualise and download the data?** A data set that is well described but has no working service has limited practical usability. This is the only step that calls external services, so its results reflect the real state of the infrastructure at the time of the run.
 
 **How it works**
 
