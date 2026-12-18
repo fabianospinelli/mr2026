@@ -30,7 +30,7 @@ Today these values are computed by the European Commission directly from the met
 - A Bash shell to run `calculate.sh` (Linux, macOS, WSL or Git Bash on Windows)
 - Network access to the CSW catalogue and to the view/download service URLs
 
-The analysis scripts (`1_...` to `17_...`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
+The indicator scripts that only read the metadata (`1_...` to `9_...` and `13_...` to `17_...`), `display_results.py`, `save_summary.py` and `xlsx_summary.py` use only the Python standard library.
 
 ### Third-party libraries
 
@@ -38,8 +38,8 @@ Only two scripts need packages that are not part of the standard library:
 
 | Package | Used by | Purpose |
 |---------|---------|---------|
-| [`requests`](https://pypi.org/project/requests/) | `0_download_csw_iso19139.py`, `10_accessibility.py`, `11_accessibility.py` | HTTP calls to the CSW catalogue and to the view/download services |
-| [`lxml`](https://pypi.org/project/lxml/) | `10_accessibility.py`, `11_accessibility.py` | Fast XML parsing of the metadata records (XPath on `gmd:URL`) |
+| [`requests`](https://pypi.org/project/requests/) | `0_download_csw_iso19139.py`, `11_accessibility.py` | HTTP calls to the CSW catalogue and to the view/download services |
+| [`lxml`](https://pypi.org/project/lxml/) | `11_accessibility.py` | Fast XML parsing of the metadata records (XPath on `gmd:URL`) |
 
 ### Installation
 
@@ -118,9 +118,8 @@ All scripts must be run from the repository root, because they use relative path
 | `calculate.sh` | Runs the whole pipeline in order |
 | `countries_config.csv` | List of countries and their CSW endpoint (`COUNTRY,SERVICE_URL`) |
 | `0_download_csw_iso19139.py` | Harvests the metadata from the CSW |
-| `1_...` to `17_...` | One script per indicator |
-| `10_accessibility.py` | Link checker for the NSi2.x accessibility indicators |
-| `11_accessibility.py` | Alternative to `10_accessibility.py`: same checks, NSi2.x percentages over all data sets |
+| `1_...` to `9_...`, `13_...` to `17_...` | One script per indicator (DSi1.x, DSi2.x, NSi4.x), reading only the harvested metadata |
+| `11_accessibility.py` | Link checker for the NSi2.x accessibility indicators (view and download services) |
 | `display_results.py` | Prints the indicators stored in `summary.xlsx` |
 | `save_summary.py` | Saves a copy of `summary.xlsx` named after the analysed country (e.g. `results/IT.xlsx`) |
 | `generate_dashboard.py` | Fills the HTML template `country_dashboard.html` and saves it as `results/<COUNTRY>.html` (e.g. `results/IT.html`) |
@@ -132,7 +131,6 @@ All scripts must be run from the repository root, because they use relative path
 | `summary.xlsx` | Report workbook. Every script writes its result in a fixed cell |
 | `results/` | Country files created at the end of the run: `<COUNTRY>.xlsx` (copy of `summary.xlsx`), `<COUNTRY>.html` (dashboard) and `<COUNTRY>.log` (everything shown on screen), e.g. `results/IT.xlsx`, `results/IT.html` and `results/IT.log` |
 | `summary.csv` | Aggregated output of the accessibility check |
-| `removed/` | Older NSi2 scripts, no longer used (they are also commented out in `calculate.sh`) |
 
 Generated at run time:
 
@@ -142,7 +140,7 @@ Generated at run time:
 | `metadata/GetCapabilities.xml` | Capabilities document of the CSW |
 | `metadata/download_state.json`, `metadata/download_journal.jsonl` | Progress files that let an interrupted harvest resume |
 | `view/`, `download/` | Results and logs of the link checker |
-| `.accessibility_complete` | Marker written when the link checker finishes |
+| `.accessibility11_complete` | Marker written when the link checker finishes |
 
 ## Pipeline overview
 
@@ -152,13 +150,13 @@ calculate.sh
  ├─ 1 … 5   DSi1.1 – DSi1.5      counts                         (B7 – B11)
  ├─ 6 … 9   DSi2, DSi2.1 – 2.3   data set conformity %          (B18 – B21)
  ├─ 13 … 17 NSi4, NSi4.1 – 4.4   network service conformity %   (B29 – B33)
- ├─ 10_accessibility.py          NSi2, NSi2.1, NSi2.2 %         (B24 – B26)
+ ├─ 11_accessibility.py          NSi2, NSi2.1, NSi2.2 %         (B24 – B26)
  ├─ display_results.py           terminal dashboard
  ├─ save_summary.py              summary.xlsx ──► results/<COUNTRY>.xlsx
  └─ generate_dashboard.py        country_dashboard.html ──► results/<COUNTRY>.html
 ```
 
-Steps 1 to 17 do not access the network. They only read the XML files in `metadata/`, so they can be re-run at any time, for example after editing the logic, without harvesting again.
+Steps 1 to 9 and 13 to 17 do not access the network. They only read the XML files in `metadata/`, so they can be re-run at any time, for example after editing the logic, without harvesting again. `11_accessibility.py` is the only step that calls the view and download services.
 
 ---
 
@@ -168,7 +166,7 @@ Steps 1 to 17 do not access the network. They only read the XML files in `metada
 
 **Log of the run.** Everything shown on screen, including warnings and errors (stderr), is also written to `results/<COUNTRY>.log`, for example `results/IT.log`. The country is known only after the menu of step 0, so the output first goes to `results/calculate_<date>_<time>.log`, which is renamed at the end, also when the run is stopped with Ctrl+C. If no country is known (no harvest yet), the log keeps the timestamped name. A new run of the same country replaces its log. The log starts and ends with the date and time of the run. The answers typed at the prompts are not in the log, only the prompts and the messages that follow them (for example `Country  : IT`). The scripts run with `PYTHONUNBUFFERED=1`, so the output appears on screen line by line as before. The interpreter is `python3`; another one can be used with `PYTHON=python ./calculate.sh`.
 
-A sequence of Python calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` and `save_summary.py` have to run last, after every indicator has been written. The NSi2 lines that point to the old scripts in `removed/` are commented out, because `10_accessibility.py` now computes those indicators.
+A sequence of Python calls. It clears the terminal and runs the scripts in the order shown above. The order matters in only two places: `0_download...` has to run first, and `display_results.py` and `save_summary.py` have to run last, after every indicator has been written.
 
 ### `0_download_csw_iso19139.py` – metadata harvesting
 
@@ -235,7 +233,7 @@ The results are rounded to the nearest integer. If the denominator is 0, the ind
 
 The annex split matters for business purposes. Annex I and II data are the reference layers that most other data sets depend on, and they had earlier legal deadlines. A low DSi2.1 is therefore usually a more serious gap than a low DSi2.3.
 
-### NSi2.x – Accessibility through view and download services (`10_accessibility.py`)
+### NSi2.x – Accessibility through view and download services (`11_accessibility.py`)
 
 The business question is: **can users actually see and get the data?** A data set that is well described but has no working service is useless in practice. This is the only step that calls external services, so its results reflect the real state of the infrastructure at the time of the run.
 
@@ -245,45 +243,33 @@ The business question is: **can users actually see and get the data?** A data se
    - **view** URLs contain `WMS` or `WMTS`;
    - **download** URLs contain `WFS`, `atom`, `WCS`, `SOS`, `API Features` or `SensorThings`.
 
-   A URL can be in both lists. The lists are saved to `view/View_metadata.csv` and `download/Download_metadata.csv`.
-2. **Reachability check.** For each UUID the URLs are tried one after another, and the remaining ones are skipped as soon as one works.
+   A URL can be in both lists. The lists are saved to `view/View_dataset.csv` and `download/Download_dataset.csv`.
+2. **Reachability check.** For each UUID the URLs are tried one after another, and the remaining ones are skipped as soon as one works: a data set is viewable (or downloadable) as soon as **one** of its view (or download) URLs is reachable. For example, with 3 download URLs it is enough that 1 responds.
    - **View**: `HEAD` with a 5 s timeout. If it does not return 200, the script falls back to `GET`. HTTP 200 counts as a success.
    - **Download**: `HEAD` with a 10 s timeout. The script falls back to `GET` only when `HEAD` returns 405 or 501. HTTP 200 counts as a success.
 
    The per-URL results are saved in `*_url_check_results.csv`, and the failures are saved in `*_failed_requests.log`.
-3. **Aggregation.** The counts are written to `summary.csv` (valid view, valid download and valid both, per UUID). The percentages, rounded half-up, are written to the workbook:
+3. **Aggregation.** The counts are written to `summary.csv` (valid view, valid download, valid both, and the number of data sets). The percentages, rounded half-up, are written to the workbook. The denominator is always **all the data sets**, including those without a view or download URL:
 
 | Indicator | Cell | Business meaning | Formula |
 |-----------|------|------------------|---------|
-| **NSi2.1** | B25 | Share of data sets with a view service link that is actually reachable | data set UUIDs with ≥ 1 reachable view URL / data set UUIDs with ≥ 1 view URL × 100 |
-| **NSi2.2** | B26 | Share of data sets with a download service link that is actually reachable | data set UUIDs with ≥ 1 reachable download URL / data set UUIDs with ≥ 1 download URL × 100 |
-| **NSi2** | B24 | Share of **all data sets** that are both viewable **and** downloadable | data set UUIDs reachable for view **and** download / all data set UUIDs (= DSi1.1 population) × 100 |
+| **NSi2.1** | B25 | Share of data sets that are viewable | data sets with ≥ 1 reachable view URL / all data sets × 100 |
+| **NSi2.2** | B26 | Share of data sets that are downloadable | data sets with ≥ 1 reachable download URL / all data sets × 100 |
+| **NSi2** | B24 | Share of data sets that are both viewable **and** downloadable | data sets reachable for view **and** download / all data sets × 100 (all data sets = DSi1.1 population) |
 
-The denominator of NSi2 is every data set record, including those without any view or download URL. NSi2 is therefore normally much lower than NSi2.1 and NSi2.2. To analyse plain `dataset` records only, without `series`, remove `"series"` from `DATASET_SCOPE_CODES` in `10_accessibility.py`.
+A data set without any view URL counts as not viewable, and one without any download URL as not downloadable. NSi2 can therefore never be higher than NSi2.1 or NSi2.2. To analyse plain `dataset` records only, without `series`, remove `"series"` from `DATASET_SCOPE_CODES` in `11_accessibility.py`.
 
 **Resume after an interruption**
 
-Results are flushed to disk after every URL. If the run stops (Ctrl+C, crash, network outage), the next run reuses only the **successful** checks and checks the failed URLs again. A failure caused by the outage is therefore not stored as a permanent failure, and the final figures match those of an uninterrupted run. The `.accessibility_complete` marker tells the script whether the previous run finished. If it did, the next run starts from scratch. Use `--fresh` to force a full re-check:
+Results are flushed to disk after every URL. If the run stops (Ctrl+C, crash, network outage), the next run reuses only the **successful** checks and checks the failed URLs again. A failure caused by the outage is therefore not stored as a permanent failure, and the final figures match those of an uninterrupted run. The `.accessibility11_complete` marker tells the script whether the previous run finished. If it did, the next run starts from scratch. Use `--fresh` to force a full re-check:
 
 ```bash
-python3 10_accessibility.py [--fresh] [metadata_dir] [summary.xlsx]
+python3 11_accessibility.py [--fresh] [metadata_dir] [summary.xlsx]
 ```
 
+The results are kept in `view/View_dataset*.csv` and `download/Download_dataset*.csv` (extracted URLs, per-URL results and logs of the failures).
+
 Two complete runs can still differ slightly, because server availability and response times change from one moment to another.
-
-**Alternative: `11_accessibility.py` (percentages over all data sets)**
-
-`11_accessibility.py` is a variant that can replace `10_accessibility.py`. To use it, change the line `python3 10_accessibility.py` in `calculate.sh` to `python3 11_accessibility.py`. The extraction, the checks, the resume and `--fresh` work in the same way. Only the denominators change: every percentage is computed over **all** the data sets, including those without a URL of that kind.
-
-| Indicator | Cell | `10_accessibility.py` | `11_accessibility.py` |
-|-----------|------|-----------------------|-----------------------|
-| **NSi2.1** | B25 | viewable data sets / data sets **with** a view URL | viewable data sets / **all** data sets |
-| **NSi2.2** | B26 | downloadable data sets / data sets **with** a download URL | downloadable data sets / **all** data sets |
-| **NSi2** | B24 | viewable **and** downloadable / all data sets | viewable **and** downloadable / all data sets |
-
-A data set is viewable (or downloadable) as soon as **one** of its view (or download) URLs is reachable. For example, with 3 download URLs it is enough that 1 responds, and the remaining ones are not requested. A data set without any view URL counts as not viewable. With `11_accessibility.py`, NSi2.1 and NSi2.2 are therefore lower than or equal to the values of `10_accessibility.py`, while NSi2 is the same.
-
-The two scripts write separate files, so they never mix results: `view/View_dataset*.csv`, `download/Download_dataset*.csv` and the marker `.accessibility11_complete`. `summary.csv` has one extra column with the number of data sets.
 
 ### NSi4.x – Conformity of network services
 
@@ -397,13 +383,13 @@ This is a small library used by the other scripts, not a step of the pipeline. `
 | B7 – B11 | DSi1.1 – DSi1.5 | count | 1 – 5 |
 | B14 – B15 | MDi1.1 – MDi1.2 | % | *not computed* |
 | B18 – B21 | DSi2, DSi2.1 – DSi2.3 | % | 6 – 9 |
-| B24 – B26 | NSi2, NSi2.1, NSi2.2 | % | 10_accessibility |
+| B24 – B26 | NSi2, NSi2.1, NSi2.2 | % | 11_accessibility |
 | B29 – B33 | NSi4, NSi4.1 – NSi4.4 | % | 13 – 17 |
 
 ## Known limitations
 
 - **Conformity is self-declared.** DSi2.x and NSi4.x measure what the metadata *declare* (`pass = true`). They do not test the data or the services against the regulations.
-- **Rounding.** Scripts 6 to 17 use Python `round()`, which rounds halves to the nearest even number (12.5 → 12). `10_accessibility.py` rounds halves up (12.5 → 13). The difference only shows when a value falls exactly on .5.
+- **Rounding.** Scripts 6 to 9 and 13 to 17 use Python `round()`, which rounds halves to the nearest even number (12.5 → 12). `11_accessibility.py` rounds halves up (12.5 → 13). The difference only shows when a value falls exactly on .5.
 - **DSi1.3, DSi1.4 and DSi1.5** count every record that carries the keyword, whatever its resource type.
 - **Accessibility** depends on the moment of the run and on the network the script runs from. Firewalls, rate limits or temporary outages can lower NSi2.x.
 - The NSi2.x URL classification relies on substrings of the URL (for example `wms` or `atom`). A URL that does not contain these markers is not recognised as a service link.
