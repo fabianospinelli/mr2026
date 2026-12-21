@@ -8,7 +8,7 @@ BG,https://inspireportal.egov.bg/geonetwork/srv/eng/csw
 CH,https://www.geocat.ch/geonetwork/geobasisdaten/eng/csw
 CY,https://eservices.dls.moi.gov.cy/portal_geocatalog/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetCapabilities
 CZ,http://geoportal.gov.cz/php/micka/csw/filter/inspire
-DE,https://gdk-inspire-1.ffm.gdi-de.org/geonetwork/srv/ger/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetCapabilities
+DE,https://gdk.gdi-de.org/gdi-de/srv/eng/csw?service=CSW&request=GetCapabilities
 DK,https://www.geodata-info.dk/srv/dan/csw
 EE,https://metadata.geoportaal.ee/geonetwork/srv/est/csw
 EL,http://geoportal.ypen.gr/geonetwork/srv/eng/csw

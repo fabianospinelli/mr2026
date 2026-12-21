@@ -34,6 +34,23 @@ SERVICE_URL = None
 
 OUTPUT_DIR = Path("metadata")
 
+# Countries whose catalogue contains records that must not be counted, so
+# only the records with a given keyword are downloaded. Code of
+# countries_config.csv -> keyword (INSPIRE-identified records only, for
+# example Germany: "inspireidentifiziert"). The filter is sent to the
+# server in every GetRecords request as a CQL constraint on the keyword
+# (Subject = '<keyword>', exact match, see build_constraint).
+# Countries that are not listed are downloaded without any filter.
+KEYWORD_FILTERS = {
+    "DE": "inspireidentifiziert",
+}
+
+# Keyword filter of the country being downloaded (None = no filter) and
+# the CQL text built from it. They are set at startup from the country
+# chosen in the menu (see main).
+KEYWORD_FILTER = None
+CONSTRAINT = None
+
 PAGE_SIZE = 100
 
 # Values of the GetRecords "typeNames" parameter, in the order in
@@ -275,6 +292,16 @@ def get_metadata_identifier(metadata):
 # GET RECORDS
 # ============================================================
 
+def build_constraint(keyword):
+    """
+    CQL text that selects the records having the given keyword:
+    Subject = 'keyword' (exact match). A single quote inside the
+    keyword is doubled, as CQL requires.
+    """
+
+    return "Subject = '" + keyword.replace("'", "''") + "'"
+
+
 def get_records(start_position, type_names=None, max_records=None):
 
     params = {
@@ -296,6 +323,15 @@ def get_records(start_position, type_names=None, max_records=None):
 
         "outputSchema": ISO19139_SCHEMA,
     }
+
+    # Keyword filter of the country (see KEYWORD_FILTERS): the server
+    # returns only the matching records, and numberOfRecordsMatched,
+    # nextRecord and the pages refer to them.
+    if CONSTRAINT:
+
+        params["constraintLanguage"] = "CQL_TEXT"
+        params["constraint_language_version"] = "1.1.0"
+        params["constraint"] = CONSTRAINT
 
     print(
         f"Requesting records starting at "
@@ -747,7 +783,14 @@ def prepare_output_dir(country, service_url):
     # Interrupted download of the same endpoint: offer to resume
     # ------------------------------------------------------------
 
-    if interrupted and state.get("service_url") == service_url:
+    # Resume only a download made with the same endpoint and the same
+    # keyword filter: records downloaded with a different filter must
+    # not be mixed with the new ones.
+    if (
+        interrupted
+        and state.get("service_url") == service_url
+        and state.get("keyword_filter") == KEYWORD_FILTER
+    ):
 
         print(
             f"An interrupted download of {state.get('country') or country} "
@@ -1033,6 +1076,7 @@ def download_records(country=None, resume=None):
     state = {
         "country": country,
         "service_url": SERVICE_URL,
+        "keyword_filter": KEYWORD_FILTER,
         "type_names": TYPE_NAMES,
         "total_records": total_records or 0,
         "next_position": start_position,
@@ -1332,7 +1376,7 @@ def _download_pages(
 
 def main():
 
-    global CSW_URL, SERVICE_URL
+    global CSW_URL, SERVICE_URL, KEYWORD_FILTER, CONSTRAINT
 
     # --------------------------------------------------------
     # 0. Country selection
@@ -1364,9 +1408,17 @@ def main():
 
     CSW_URL = strip_query_string(SERVICE_URL)
 
+    KEYWORD_FILTER = KEYWORD_FILTERS.get(country)
+
+    CONSTRAINT = build_constraint(KEYWORD_FILTER) if KEYWORD_FILTER else None
+
     print()
     print(f"Country  : {country}")
     print(f"Endpoint : {CSW_URL}")
+
+    if KEYWORD_FILTER:
+        print(f"Filter   : only records with the keyword '{KEYWORD_FILTER}'")
+
     print()
 
     ok, resume = prepare_output_dir(country, SERVICE_URL)
