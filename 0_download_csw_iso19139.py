@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import time
 from datetime import datetime
 from urllib.parse import urlsplit, urlunsplit
@@ -291,6 +292,10 @@ def get_metadata_identifier(metadata):
 # ============================================================
 # GET RECORDS
 # ============================================================
+
+class NoRecordsError(Exception):
+    """The server answered correctly but no metadata record was saved."""
+
 
 def build_constraint(keyword):
     """
@@ -1183,12 +1188,25 @@ def _download_pages(
 
         if total_records is None:
 
-            total_records = int(
-                search_results.attrib.get(
-                    "numberOfRecordsMatched",
-                    "0"
-                ) or 0
-            )
+            matched = search_results.attrib.get("numberOfRecordsMatched")
+
+            try:
+
+                total_records = int(matched or 0)
+
+            except ValueError:
+
+                # Some servers send a value that is not a number (the
+                # Romanian geoportal answers "[object Object]", a bug of
+                # the server): the total is unknown, the download goes on
+                # as long as the server returns records.
+                print()
+                print(
+                    f"WARNING: the server reports an invalid total of "
+                    f"records ({matched!r}): the total is unknown."
+                )
+
+                total_records = 0
 
             print()
             print(
@@ -1349,6 +1367,18 @@ def _download_pages(
 
         time.sleep(0.2)
 
+    # A download that saved no record at all is not a completed download:
+    # the indicators would be computed on an empty folder. The state is
+    # not marked as completed (see main).
+    if saved == 0:
+
+        raise NoRecordsError(
+            "the server returned no metadata record "
+            f"(records reported by the server: "
+            f"{total_records if total_records else 'none or unknown'}, "
+            f"records received: {fetched})."
+        )
+
     # Normal end of the download (not an interruption)
     state["next_position"] = start_position
     state["saved"] = saved
@@ -1503,6 +1533,30 @@ def main():
         print(f"{SUMMARY_FILE} was not updated. {resume_hint}")
 
         return
+
+    except NoRecordsError as error:
+
+        # Nothing was downloaded, so there is nothing to resume: the
+        # progress files are removed and the next run starts clean.
+        for name in (STATE_FILE_NAME, JOURNAL_FILE_NAME):
+
+            path = OUTPUT_DIR / name
+
+            if path.exists():
+                path.unlink()
+
+        print()
+        print(f"ERROR: {error}")
+        print(
+            f"No metadata could be downloaded from {CSW_URL}. "
+            f"{SUMMARY_FILE} was not updated."
+        )
+        print(
+            "The catalogue of the country may be empty or not working at the "
+            "moment: check it with the national contact point."
+        )
+
+        sys.exit(1)
 
     except (
         requests.exceptions.RequestException,
